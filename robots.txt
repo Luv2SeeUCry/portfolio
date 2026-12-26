@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luv2seeucry.github.io/portfolio/sitemap.xml

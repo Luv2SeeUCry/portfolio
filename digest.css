@@ -1,0 +1,84 @@
+@font-face{font-family:DigestPoppins;src:url(assets/fonts/poppins-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:DigestPoppins;src:url(assets/fonts/poppins-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:DigestPoppins;src:url(assets/fonts/poppins-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:DigestBebas;src:url(assets/fonts/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:DigestMetro;src:url(assets/fonts/metropolis-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:DigestMetro;src:url(assets/fonts/metropolis-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:DigestTrueno;src:url(assets/fonts/truenobd.otf);font-weight:700}
+@font-face{font-family:DigestTrueno;src:url(assets/fonts/truenorg.otf)}
+@font-face{font-family:DigestSpace;src:url(assets/fonts/space-bold.ttf);font-weight:700}
+
+.postercover{background:#131b2f}
+.postercover .petals i{background:linear-gradient(115deg,#ff9a82,#ee332c 52%,#bb1626);filter:drop-shadow(0 1px 4px #9f131963)}
+#details[data-project=posters]{--tint:255,190,142}
+#details[data-project=posters] #demo{padding:clamp(20px,2.4vw,34px);background:radial-gradient(ellipse at 4% 0%,#b2755730,transparent 63%),#14121b;container-type:inline-size}
+#details[data-project=posters] #demo [hidden]{display:none}
+.dg-items{display:flex;gap:4px;padding:4px;border:1px solid #ffffff1c;border-radius:14px;background:#0b091170}
+.dg-items button{flex:1;display:flex;justify-content:center;align-items:center;gap:7px;min-height:38px;line-height:1.3;padding:4px 2px;border-radius:10px;color:#ded9e4;letter-spacing:-.015em;font-size:.895rem;transition:color .2s,background .2s}
+.dg-items button:hover,.dg-actions button:hover{background-color:#ffffff12}
+.dg-items button[aria-pressed=true]{color:#ffdbbf;background:#ffcbab19;box-shadow:inset 0 0 0 1px #ffc39a44}
+.dg-items i{border-radius:50%;width:9px;height:9px;box-shadow:inset 0 0 0 1px #ffffff24}
+.dg-studio svg,.dg-viewer svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dg-stage{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:16/9;border-radius:14px;background:#0e0c12;overflow:hidden;box-shadow:0 13px 28px #0504083b,inset 0 0 0 1px #ffffff14}
+.dg-stage:before{position:absolute;content:"";inset:0;background:radial-gradient(ellipse at 50% 75%,var(--ink,#e0a37e),transparent 80%);opacity:.26;z-index:-1}
+.dg-status{color:#dad2cf;position:absolute;text-align:center;max-width:95%;font-size:.9rem}
+.dg-open{display:block;width:100%;cursor:zoom-in;box-shadow:0 0 24px #0005}
+.dg-open.dg-tall{width:31.64%}
+.dg-open canvas{width:100%;height:auto;display:block}
+.dg-open:focus-visible{outline-offset:-4px}
+.dg-enlarge,.dg-close{display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff45;background:#161421be;color:white;backdrop-filter:blur(10px)}
+.dg-enlarge{position:absolute;right:10px;top:10px;width:34px;height:34px;transition:transform .3s}
+.dg-open:hover .dg-enlarge{transform:scale(1.08)}
+.dg-meta,.dg-setting,.dg-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dg-meta{margin:12px 0 17px;line-height:1.4}
+.dg-meta strong{font-size:.925rem;letter-spacing:-.02em}
+.dg-meta span{font-size:.82rem;color:#c7c0d0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dg-options{display:grid;gap:9px}
+.dg-setting>:first-child,#demo .dg-setting label{font-size:.895rem;color:#d7d1df;margin:0;letter-spacing:-.015em;flex:0 0 57px}
+.dg-setting>:last-child{flex:1;min-width:0}
+.dg-select{position:relative}
+.dg-select select{color-scheme:dark;font:inherit;letter-spacing:-.01em;cursor:pointer;border:1px solid #ffffff20;color:#fbf5f3;background:#211f29;width:100%;height:46px;border-radius:13px;font-size:.93rem;appearance:none;padding:0 38px 0 15px}
+.dg-select svg{position:absolute;top:50%;right:15px;pointer-events:none;transform:translateY(-50%)}
+.dg-select select:focus-visible{outline-offset:1px}
+.dg-actions{margin-top:18px;gap:9px}
+.dg-actions button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:43px;padding:7px 16px;font-size:.9rem;letter-spacing:-.015em;line-height:1.28;border-radius:12px}
+.dg-save{background:#ffd0ac;color:#261914;font-weight:bold;flex:1.18}
+.dg-actions .dg-save:hover{background:#ffe2cb}
+.dg-actions .dg-save:disabled{background:#ffca9d25;color:#ffdab9;cursor:default}
+.dg-download{background:#ffffff0b;border:1px solid #ffffff22;flex:1}
+.dg-reset{color:#cdc6d3}
+.dg-feedback,.dg-note{font-size:.81rem;line-height:1.45;color:#d7cbd7;letter-spacing:-.01em}
+.dg-note:not(:empty){padding-top:11px}
+.dg-feedback{min-height:1.45em;margin-top:7px;text-align:center}
+.dg-viewer{position:fixed;inset:0;max-width:none;max-height:none;width:100vw;height:100dvh;border:none;background:transparent;padding:0;cursor:zoom-out;overflow:hidden}
+.dg-viewer[open]{display:grid;place-items:center}
+.dg-viewer::backdrop{background:#05040cf2;backdrop-filter:blur(16px)}
+.dg-viewer img{display:block;max-width:96vw;max-height:91dvh;object-fit:contain;border-radius:7px;box-shadow:0 14px 60px #0007;pointer-events:none}
+.dg-close{position:absolute;right:max(13px,env(safe-area-inset-right));top:max(13px,env(safe-area-inset-top));width:44px;height:44px;cursor:pointer}
+.dg-close svg{width:22px;height:22px}
+@container (max-width:410px){
+ .dg-items button{font-size:.845rem;gap:4px}
+ .dg-actions button{padding:8px 7px;font-size:.84rem;gap:5px}
+ .dg-setting{gap:7px}
+ .dg-setting>:first-child,#demo .dg-setting label{flex-basis:49px;font-size:.85rem}
+ .dg-items i{width:7px;height:7px}
+ .dg-select select{font-size:.88rem;padding:0 28px 0 10px}
+ .dg-select svg{right:8px}
+ .dg-meta strong{font-size:.86rem}
+ .dg-meta span{font-size:.78rem}
+ .dg-options{gap:8px}
+}
+@container (max-width:345px){
+ .dg-setting:has(.dg-theme){display:block}
+ .dg-setting:has(.dg-theme)>span{display:block;margin-bottom:4px}
+ .dg-meta{flex-wrap:wrap;gap:2px 6px}
+ .dg-actions{gap:5px}
+ .dg-download svg{display:none}
+ .dg-actions button{font-size:.81rem;padding-inline:5px}
+ .dg-items button{font-size:.81rem}
+}
+@media(max-width:800px){
+ #details[data-project=posters] #demo{padding:var(--pad)}
+ .dg-meta{margin:11px 0 13px}
+ .dg-select select{font-size:1rem}
+}
