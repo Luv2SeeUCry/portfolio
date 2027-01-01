@@ -31,6 +31,8 @@ function approvalDemo(){
   const tabs=$$('[data-chat]',demo), ticket=$('.join-ticket',demo);
   let chat='group',groupRule='confirm';
   function show(state,heading,copy,choices){
+    const path=['instant','delay','photo','confirm'].indexOf(rule.value);
+    projectViews.trace(path,state==='waiting'?2:3,state==='pending'?'Admin review':'');
     const restore=actions.contains(document.activeElement);
     ticket.dataset.state=state;
     $('.join-state',ticket).textContent=heading;

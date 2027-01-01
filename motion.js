@@ -17,7 +17,7 @@
   let palette=colors.purple[0],x=0,y=0,tx=0,ty=0,radius=12,hover=false,active=false;
   let lastEvent=0,lastMove=0,lastScroll=0,oldY=scrollY,loop=0,prev=0,angle=0;
   let burst=[],lastBounds=null;
-  function stopped(){return paused||root.dataset.cursor==='off'||dlg.open||$('#settings').open||document.hidden||!fine.matches}
+  function stopped(){return paused||root.dataset.cursor==='off'||dlg.open||$('#settings').open||$('#commands').open||document.hidden||!fine.matches}
   function erase(){
     if(lastBounds)context.clearRect(...lastBounds);
     lastBounds=null;

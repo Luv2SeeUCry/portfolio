@@ -78,7 +78,7 @@ tellTime();setInterval(tellTime,15000);
 
 const projectData={
   approval:{
-    title:'Auto Approval Bot',type:'Telegram bot · Serverless',
+    title:'Auto Approval Bot',type:'Telegram bot · Serverless',handle:'DynastyAutoAcceptorBot',
     story:['I built this bot so each community can set its own rules for new join requests. Channels use instant approval. Groups can also set a delay, check for a visible profile photo or ask people to confirm privately.',
       'If a photo is hidden or the four-minute confirmation expires, the request stays pending for an admin. The bot never declines it.',
       'Changing the rule pauses approvals and cancels scheduled actions, so old requests aren’t processed under new rules.'],
@@ -99,14 +99,14 @@ const projectData={
     stack:['Python','Pillow','AniList GraphQL','MyAnimeList']
   },
   index:{
-    title:'Dynasty Index Bot',type:'Telegram bot · Runs locally',handle:'DynastyIndexBot',
-    story:['I add each anime and its Telegram channel to the index by hand. Members can browse A–Z or type a title in English or romaji.',
+    title:'Dynasty Index Bot',type:'Telegram bot · Serverless',handle:'DynastyIndexBot',
+    story:['I migrated the anime catalog to Telegram Serverless and SQLite. Members can browse A–Z or type a title in English or romaji.',
       'For private channels, the bot approves join requests automatically. The invite expires after five minutes. Searching again gives you a fresh link.',
       'Members can request missing titles. Only admins can accept or reject requests and manage the index.'],
-    stack:['Python','Pyrogram','Telegram']
+    stack:['JavaScript','Telegram Serverless','SQLite']
   },
   violet:{
-    title:'Violet Group Bot',type:'Telegram bot · Runs locally',handle:'Violet_GroupBot',
+    title:'Violet Group Bot',local:true,type:'Telegram bot · Runs locally',handle:'Violet_GroupBot',
     story:['I built Violet for my Telegram community. Admins use it to keep the chat readable, and members use it to share media, find stories and play games.','I split the bot into Python plugins so I can change how one feature works without rewriting the others.'],
     stack:['Python','Telegram','Modular plugins']
   },
@@ -125,7 +125,7 @@ function createNode(tag,txt,cls){
  return el;
 }
 let releaseExample=()=>{};
-dlg.addEventListener('close',()=>{releaseExample();releaseExample=()=>{};demo.replaceChildren()});
+dlg.addEventListener('close',()=>{if(dlg.open)return;projectViews.stop();releaseExample();releaseExample=()=>{};demo.replaceChildren()});
 
 function invoiceDemo(){
   const paper=createNode('div','','bill');
@@ -141,6 +141,7 @@ function invoiceDemo(){
     b.addEventListener('click',()=>{
       $$('button',preview).forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
       paper.dataset.status=name;
+      projectViews.trace(i,i===2?3:2);
       $('.balance strong',paper).textContent=i===2?'₹0':'₹12,500';
       $('.stamp',paper).replaceChildren(createNode('span',name));
       text.textContent=copy[i];
@@ -191,6 +192,7 @@ function violetDemo(){
     tools.setAttribute('aria-label',index?'Member plugins':'Admin plugins');
     function choose(n){
       active[index]=n;
+      projectViews.trace(index,2);
       select(tools,n);
       const [,,title,description]=audience.plugins[n];
       example.replaceChildren(createNode('h3',title),createNode('p',description));
@@ -244,12 +246,14 @@ function openProject(id,origin){
       const link=createNode('a','@'+data.handle,'pill glass');
       Object.assign(link,{href:'https://t.me/'+data.handle,target:'_blank',rel:'noopener noreferrer'});
       const icon=$('.socials a[href*="t.me"] svg').cloneNode(true);link.prepend(icon);
-      profile.append(link,createNode('p','I run this bot on my laptop, so replies may be unavailable.'));
+      profile.append(link);
+      if(data.local)profile.append(createNode('p','I run this bot on my laptop, so replies may be unavailable.'));
     }
     demo.replaceChildren();
     if(!dlg.open)dlg.showModal();
     const body=$('.case-body');
     body.classList.remove('entering');
+    projectViews.mount(id);
     demos[id]();
     body.scrollTop=0;
     void body.offsetWidth;
@@ -269,7 +273,7 @@ cards.forEach((card,i)=>{
   const id=card.dataset.case;
   const tab=createNode('button',shortNames[id]);
   tab.type='button';tab.setAttribute('aria-label','Show '+projectData[id].title);
-  card.addEventListener('click',()=>openProject(id,$('.cover',card)));
+  ($('.open-card',card)||card).addEventListener('click',()=>openProject(id,$('.cover',card)));
   tab.addEventListener('click',()=>openProject(id));
   tabs.append(tab);
 });
@@ -280,7 +284,7 @@ function browse(offset){
 $('#previous-project').addEventListener('click',()=>browse(-1));
 $('#next-project').addEventListener('click',()=>browse(1));
 dlg.addEventListener('keydown',event=>{
-  if(event.target.matches('input,select,textarea')||event.ctrlKey||event.metaKey||event.altKey)return;
+  if(event.target.closest('.views,#flow')||event.target.matches('input,select,textarea')||event.ctrlKey||event.metaKey||event.altKey)return;
   if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
     event.preventDefault();
     if(demo.contains(event.target))$('#close').focus({preventScroll:true});
@@ -504,7 +508,7 @@ for(const project of $$('.project')){
 }
 
 // Keep the project directly shareable, with the gallery behind it on close.
-const linkedProjects=new Map([['#auto-approval-bot','approval'],['#screenshot-bot','frames'],['#digest-poster-bot','posters'],['#dynasty-index-bot','index'],['#violet-group-bot','violet']]);
+const linkedProjects=new Map([['#auto-approval-bot','approval'],['#screenshot-bot','frames'],['#digest-poster-bot','posters'],['#dynasty-index-bot','index'],['#violet-group-bot','violet'],['#aurabooks','invoice']]);
 function showLinkedProject(){
   const project=linkedProjects.get(location.hash);
   if(!project)return;
@@ -514,6 +518,6 @@ function showLinkedProject(){
 }
 addEventListener('hashchange',showLinkedProject);
 dlg.addEventListener('close',()=>{
-  if(linkedProjects.has(location.hash))history.replaceState(null,'','#projects');
+  if(!dlg.open&&linkedProjects.has(location.hash))history.replaceState(null,'','#projects');
 });
 showLinkedProject();

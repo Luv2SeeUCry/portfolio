@@ -112,6 +112,7 @@ function posterDemo(){
     current[k]=val;update();
   }
   function sync(){
+    projectViews.trace(current.ratio==='16:9'?0:1,2);
     select.value=current.font;
     for(const [name,group] of Object.entries(switches)){
       for(const b of group.children)b.setAttribute('aria-pressed',String(b.dataset.value===current[name]));
@@ -168,6 +169,7 @@ function posterDemo(){
 
   function exportPoster(){
     if(download.disabled)return;
+    projectViews.trace(current.ratio==='16:9'?0:1,3);
     const filename='attack-on-titan-'+current.theme.toLowerCase()+'-'+canvas.width+'x'+canvas.height+'.png';
     canvas.toBlob(blob=>{
       if(!blob){feedback.textContent='Export failed. Please try again.';return}

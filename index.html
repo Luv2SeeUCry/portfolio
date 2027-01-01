@@ -34,6 +34,7 @@
 <script defer src="frames.js"></script>
 <script defer src="digest.js"></script>
 <script defer src="approval.js"></script>
+<script defer src="architecture.js"></script>
 <script defer src="app.js"></script>
 <link rel="stylesheet" href="scenes.css">
 <link rel="stylesheet" href="showcase.css">
@@ -44,6 +45,9 @@
 <link rel="stylesheet" href="approval.css">
 <script defer src="motion.js"></script>
 <script defer src="preferences.js"></script>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="launch.css">
+<script defer src="commands.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -63,13 +67,30 @@
  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
  <symbol id="school" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></symbol>
  <symbol id="work" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 5 20 0m-10 1v3"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.3 15.3 5.2 5.2"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></symbol>
+ <symbol id="palette" viewBox="0 0 24 24"><path d="M2 12a10 10 0 1 1 20 0q0 3-3 3h-3q-3 0-2 3 2 4-2 4A10 10 0 0 1 2 12Z"/><path stroke-width="3" d="M7 10h.1M12 7h.1M17 10h.1"/></symbol>
+ <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="branch" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></symbol>
  <symbol id="bars" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
 </svg>
+<dialog id="intro-film" aria-label="Portfolio intro">
+  <div class="launch-art" aria-hidden="true"></div>
+  <div class="sparklines" aria-hidden="true"></div>
+  <div class="splash-brand" aria-hidden="true">
+   <img src="assets/mark.svg" width="58" height="58" alt="">
+   <div>Dhruv Mehta</div>
+   <strong>Luv<b>2</b>SeeUCry</strong>
+  </div>
+  <div class="intro-track"><div><span>Loading portfolio</span><output aria-live="off">0%</output></div><div class="line"><i></i></div></div>
+  <button type="button" id="intro-skip">Skip intro <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 6 6-6 6m7-12 6 6-6 6"/></svg></button>
+ </dialog>
+ <script defer src="launch.js"></script>
 <a class="skip" href="#projects">Skip to projects</a>
 <div class="journey" aria-hidden="true"><div></div></div>
 <header>
  <div class="wrap bar">
-  <a class="brand" href="#home" aria-label="Luv2SeeUCry home"><img src="assets/avatar.webp" srcset="assets/avatar-compact.webp 288w, assets/avatar.webp 1280w" sizes="54px" alt="Luv2SeeUCry’s anime avatar" width="54" height="54"><span aria-hidden="true">Luv2SeeUCry<b>.</b></span></a>
+  <a class="brand" href="#home" aria-label="Luv2SeeUCry home"><svg viewBox="6 22 89 56" aria-hidden="true" class="logotype"><defs><linearGradient id="brand-ink" x2=".4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs><path fill="url(#brand-ink)" d="M33 24H51L31 63H93L80 76H8Z"/><path fill="currentColor" d="M58 24H93L85 40L65 51H89L82 61H38L44 51L75 34H52Z"/></svg><span aria-hidden="true">Luv2SeeUCry<b>.</b></span></a>
   <nav class="glass" id="nav" aria-label="Main">
    <a href="#home" aria-current="page">Home</a>
    <a href="#projects">Projects</a>
@@ -80,6 +101,7 @@
   </nav>
   <div class="right">
    <a class="github pill glass" target="_blank" rel="noopener noreferrer" href="https://github.com/Luv2SeeUCry"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+   <button type="button" class="glass circle" id="command-key" aria-haspopup="dialog" aria-label="Open command palette" aria-keyshortcuts="Control+k Meta+k" title="Search and commands (Ctrl+K)"><svg aria-hidden="true"><use href="#search"/></svg><kbd>Ctrl K</kbd></button>
    <button type="button" class="glass circle" id="customize" aria-label="Customize portfolio" aria-haspopup="dialog" aria-controls="settings" title="Customize portfolio">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
    </button>
@@ -121,7 +143,7 @@
    <p class="work-lede">Try each project in your browser. The demos work without a Telegram account.</p>
   </div>
   <div class="projects">
-   <button class="project" type="button" data-case="approval" aria-haspopup="dialog" aria-label="Explore Auto Approval Bot">
+   <article class="project" data-case="approval"><button class="open-card" type="button" aria-haspopup="dialog" aria-label="Explore Auto Approval Bot">
     <span class="cover approval-cover art-pair" aria-hidden="true">
      <img src="assets/approval-umbrella.webp" srcset="assets/approval-umbrella-compact.webp 800w, assets/approval-umbrella.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
      <img class="alternate" src="assets/approval-butterfly.webp" srcset="assets/approval-butterfly-compact.webp 800w, assets/approval-butterfly.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
@@ -129,8 +151,9 @@
     </span>
     <span class="case-title">Auto Approval Bot<span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></span>
     <span class="summary">Approves Telegram join requests using rules set by each community. Try a photo check or a private confirmation.</span>
-    <span class="tech">JavaScript · Telegram Serverless</span>
-   </button>
+    </button>
+    <a class="tech bot-name" href="https://t.me/DynastyAutoAcceptorBot" target="_blank" rel="noopener noreferrer">@DynastyAutoAcceptorBot <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+   </article>
    <button class="project" type="button" data-case="frames" aria-haspopup="dialog" aria-label="Explore Screenshot Bot">
     <span class="cover framecover art-pair" aria-hidden="true">
      <img src="assets/luffy-straw-hat.webp" srcset="assets/luffy-straw-hat-compact.webp 800w, assets/luffy-straw-hat.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
@@ -280,8 +303,31 @@
    </div>
   </div>
  </div>
- <div class="credit"><span>© <span id="year">2026</span> Luv2SeeUCry</span><a href="#home">Back to top</a></div>
+ <div class="credit"><span>© <span id="year">2026</span> Luv2SeeUCry</span><button type="button" id="replay">Preview intro</button><a href="#home">Back to top</a></div>
 </div></footer>
+<aside id="deck" aria-label="Music player">
+ <div id="deck-panel" hidden>
+  <div class="song"><img src="assets/mark.svg" width="46" height="46" alt=""><div><small>Original soundtrack</small><strong>Orbit After Dark</strong></div>
+   <button type="button" id="deck-close" aria-label="Minimize player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+  </div>
+  <div class="wave"><div class="peaks" aria-hidden="true"></div><input aria-label="Seek in Orbit After Dark" id="seek" type="range" min="0" value="0" max="62" step=".1" disabled></div>
+  <div class="timing"><span id="elapsed">0:00</span><span>1:02</span></div>
+  <label class="mix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zm13-1q4 4 0 8m3-11q7 7 0 14"/></svg><input type="range" id="gain" min="1" max="100" aria-label="Music volume"><output for="gain"></output></label>
+ </div>
+ <div class="transport">
+  <button id="transport" aria-label="Play Orbit After Dark" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l14-9Z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+  <button type="button" id="expand-player" title="Orbit After Dark" aria-label="Expand music player" aria-controls="deck-panel" aria-expanded="false"><i></i><i></i><i></i><i></i><i></i></button>
+ </div>
+</aside>
+<div id="toast" role="status"></div>
+<dialog id="commands" aria-label="Command palette">
+ <div class="cmd-search"><svg aria-hidden="true"><use href="#search"/></svg>
+  <input id="query" aria-label="Search commands" type="text" autocomplete="off" spellcheck="false" placeholder="Search projects, skills or actions…" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="results">
+  <button type="button" id="dismiss" aria-label="Close commands"><kbd>Esc</kbd></button>
+ </div>
+ <div id="results" role="listbox" aria-label="Commands"></div>
+ <div class="tips"><span>↑ ↓ &nbsp;Move</span><span>↵ &nbsp;Select</span><small id="result-count"></small></div>
+</dialog>
 <dialog id="settings" aria-labelledby="settings-title">
  <div class="settings-title"><h2 id="settings-title">Customize</h2><button type="button" class="circle" id="settings-close" aria-label="Close settings"><svg aria-hidden="true"><use href="#close-icon"/></svg></button></div>
  <fieldset><legend>Theme</legend>
@@ -303,14 +349,21 @@
 <audio id="ambience" loop preload="none" src="assets/orbit-after-dark.mp3"></audio>
 <dialog id="details" aria-labelledby="detail-title">
  <button type="button" class="glass circle" id="close" aria-label="Close project"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+ <div class="views" role="tablist" aria-label="Project views">
+  <button id="view-story" role="tab" aria-controls="story">Overview</button>
+  <button id="view-demo" role="tab" aria-controls="demo">Live demo</button>
+  <button id="view-flow" role="tab" aria-controls="flow">Architecture</button>
+ </div>
  <div class="case-body">
   <div class="case-heading" aria-live="polite" aria-atomic="true">
    <p class="eyebrow" id="detail-kind"></p>
    <h2 id="detail-title"></h2>
   </div>
-  <div id="demo"></div>
+  <div id="story" role="tabpanel" aria-labelledby="view-story" tabindex="0" hidden></div>
+  <div id="demo" role="tabpanel" aria-labelledby="view-demo"></div>
+  <div id="flow" role="tabpanel" aria-labelledby="view-flow" hidden></div>
   <div class="case-info">
-   <div id="story"></div>
+   <div id="view-note"></div>
    <div id="stack-list"></div>
    <div id="bot-link"></div>
   </div>

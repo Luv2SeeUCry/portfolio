@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+<svg viewBox="0 0 100 100" width="100" height="100" xmlns="http://www.w3.org/2000/svg">
  <defs>
-  <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#492376"/><stop offset=".52" stop-color="#190d34"/><stop offset="1" stop-color="#100a23"/></linearGradient>
-  <linearGradient id="edge" x2=".65" y2="1"><stop stop-color="#f3dfff"/><stop offset=".4" stop-color="#a585ff"/><stop offset="1" stop-color="#5625a5"/></linearGradient>
-  <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9abff"/></linearGradient>
+  <linearGradient id="metal" x2=".28" y2="1"><stop stop-color="#fff"/><stop offset=".47" stop-color="#faf5ff"/><stop offset="1" stop-color="#9880ff"/></linearGradient>
+  <linearGradient id="light" x1=".8" y1=".04" x2=".25" y2=".96"><stop stop-color="#fff"/><stop offset=".37" stop-color="#ffc2fa"/><stop offset="1" stop-color="#d280ff"/></linearGradient>
  </defs>
- <rect x="2" y="2" width="76" height="76" rx="20" fill="url(#glass)" stroke="url(#edge)" stroke-width="3"/>
- <path transform="translate(10 14)" fill="url(#ice)" d="M13 6h10L13 37h10l-3 9H0Zm15 0h23c10 0 14 10 6 17L39 37h17l-3 9H23l2.9-9 24-19c2-2 .9-3.5-1-3.5H25Z"/>
+ <rect width="100" height="100" rx="24" fill="#10091e"/>
+ <path d="M33 24H51L31 63H93L80 76H8Z" fill="url(#metal)"/>
+ <path d="M58 24H93L85 40L65 51H89L82 61H38L44 51L75 34H52Z" fill="url(#light)"/>
 </svg>

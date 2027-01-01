@@ -83,6 +83,7 @@ function frameDemo(){
   function setMode(next){
     stop();mode=next;shell.dataset.mode=next;
     const waiting=next==='empty';
+    projectViews.trace(({clip:1,metadata:2})[next]??0,waiting?0:next==='loading'?1:2);
     head.hidden=stage.hidden=waiting;
     picker.hidden=!waiting;
     clip.setAttribute('aria-pressed',String(next==='clip'));

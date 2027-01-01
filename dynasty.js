@@ -50,6 +50,7 @@ function indexDemo(){
   releaseExample=stop;
 
   function home(){
+    projectViews.trace(0,0);
     stop();
     input.value='';
     back.hidden=true;
@@ -70,6 +71,7 @@ function indexDemo(){
 
   // Keep the preview clock independent of browser timer throttling.
   function showMatch(entry){
+    projectViews.trace(0,2);
     const [name,alias]=entry;
     const expiry=Date.now()+5*60*1000;
     const result=el('div','','dyn-result');
@@ -82,7 +84,7 @@ function indexDemo(){
     const clock=el('span','','dyn-clock');
     const join=button('Join '+name,'dyn-action',()=>{
       if(Date.now()>=expiry){tick();return}
-      stop();
+      stop();projectViews.trace(0,3);
       bottom.replaceChildren(el('strong','Join request approved','dyn-approved'),button('Replay','dyn-text',()=>find(input.value)));
       announcement.textContent='Demo complete. The bot accepted the private channel join request.';
     });
@@ -105,12 +107,14 @@ function indexDemo(){
   }
   // A request for a missing title goes to an admin. Joining an existing channel is automatic.
   function missing(title){
+    projectViews.trace(1,2);
     const entry=el('div','','dyn-message');
     const titleBox=el('h3','No match for “'+title+'”');
     const note=el('p','Check the spelling or request this title for admin review.');
     const choices=el('div','','dyn-decisions');
     const again=button('Edit search','dyn-text',()=>{input.focus();input.select()});
     const action=button('Request title','dyn-action',()=>{
+      projectViews.trace(1,3);
       titleBox.textContent='Request pending';
       note.textContent='An admin will review “'+title+'” and decide whether to add it.';
       announcement.textContent='Sample request pending admin review.';
@@ -180,7 +184,7 @@ function indexDemo(){
     view=i;
     page.replaceChildren(i===1?catalog:search);
     finePrint.textContent=i===1?'Choose a title to preview its private channel invite.':'Local demo only. No requests go to Telegram.';
-    if(i===1)filter(initial);
+    if(i===1){projectViews.trace(0,1);filter(initial)}
   }
   changeView(0);home();
 }

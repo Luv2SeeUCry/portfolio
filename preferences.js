@@ -55,50 +55,99 @@
   motion.addEventListener('click',()=>adjustMotion(!paused));
   reduced.addEventListener('change',()=>{if(prefs.reduced===null)render()});
   cursor.onchange=()=>{prefs.cursor=cursor.checked;render();save()};
+  // One audio element and one preference for Settings, the player and the palette.
+  const deck=$('#deck'),panelMix=$('#deck-panel'),expand=$('#expand-player');
+  const gain=$('#gain'),seek=$('#seek'),transport=$('#transport');
+  const peaks=$('.peaks');
+  // Relative levels measured from the 62-second master, one value per bar.
+  for(const height of [38,28,27,41,46,51,57,50,34,23,48,46,42,36,35,33,18,50,47,52,43,46,23,27,83,87,100,78,61,56,49,50,27,53,48,64,61,46,53,27,45,51,68,53,42,49,37,49,50,62,58,48,48,32,31,43,55,51,46,41,24,33,68,52,50,43]){
+    const bar=createNode('i');
+    bar.style.height=height+'%';peaks.append(bar);
+  }
+  function setDeck(open){
+    panelMix.hidden=!open;
+    expand.setAttribute('aria-expanded',String(open));
+    expand.setAttribute('aria-label',open?'Minimize music player':'Expand music player');
+  }
+  expand.onclick=()=>setDeck(panelMix.hidden);
+  $('#deck-close').onclick=()=>{setDeck(false);expand.focus({preventScroll:true})};
+  document.addEventListener('pointerdown',event=>{if(!deck.contains(event.target))setDeck(false)});
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!panelMix.hidden&&!document.querySelector('dialog[open]')){
+      setDeck(false);expand.focus({preventScroll:true});
+    }
+  });
   function applyVolume(){
-    level.value=prefs.volume;
-    readout.value=prefs.volume+'%';
+    level.value=gain.value=prefs.volume;
+    readout.value=$('.mix output').value=prefs.volume+'%';
     player.volume=prefs.volume/100;
   }
-  level.oninput=()=>{prefs.volume=Number(level.value);applyVolume();save()};
+  level.oninput=gain.oninput=event=>{prefs.volume=Number(event.target.value);applyVolume();save()};
+  function showTime(){
+    const t=player.currentTime||0;
+    const time=Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0');
+    $('#elapsed').textContent=time;
+    seek.value=t;seek.setAttribute('aria-valuetext',time);
+    const progress=t/Number(seek.max);
+    Array.from(peaks.children).forEach((bar,i)=>bar.classList.toggle("past",i<progress*peaks.childElementCount));
+  }
+  player.addEventListener('loadedmetadata',()=>{
+    if(!Number.isFinite(player.duration))return;
+    seek.max=player.duration;seek.disabled=false;showTime();
+  });
+  player.addEventListener('timeupdate',showTime);
+  seek.oninput=()=>{player.currentTime=Number(seek.value);showTime()};
+  function syncDeck(){
+    const active=!player.paused;
+    deck.classList.toggle('playing',active);
+    trigger.classList.toggle('audible',active);
+    const label=(active?'Pause':'Play')+' Orbit After Dark';
+    transport.title=label;transport.setAttribute('aria-label',label);
+  }
+  for(const name of ['playing','pause','ended'])player.addEventListener(name,syncDeck);
   let restoring=false;
-  function stopSound(){
-    restoring=false;player.pause();trigger.classList.remove('audible');
+  function disarm(){
     document.removeEventListener('pointerdown',resume,true);
     document.removeEventListener('keydown',resume,true);
+  }
+  function stopSound(){
+    disarm();restoring=false;player.pause();syncDeck();
   }
   function play(){
     if(!prefs.sound||document.hidden)return;
     player.play().then(()=>{
       if(!prefs.sound||document.hidden){stopSound();return}
-      trigger.classList.add('audible');restoring=false;
+      disarm();restoring=false;syncDeck();
     }).catch(error=>{
-      if(!prefs.sound||error.name==='AbortError')return;
+      if(!prefs.sound||document.hidden||error.name==='AbortError')return;
       if(error.name==='NotAllowedError'&&!restoring){
         restoring=true;
-        document.addEventListener('pointerdown',resume,{once:true,capture:true});
-        document.addEventListener('keydown',resume,{once:true,capture:true});
+        document.addEventListener('pointerdown',resume,true);
+        document.addEventListener('keydown',resume,true);
       }else{
         prefs.sound=false;stopSound();render();save();
         notice.textContent='Music couldn’t play. Try enabling it again.';
+        if(!panel.open)showToast(notice.textContent);
       }
     });
   }
-  function resume(){
-    document.removeEventListener('pointerdown',resume,true);
-    document.removeEventListener('keydown',resume,true);
-    play();
+  function resume(event){
+    if(event.target.closest('#transport, #ambient, label[for=ambient]'))return;
+    disarm();play();
   }
   sound.onchange=()=>{
     prefs.sound=sound.checked;levelRow.hidden=!prefs.sound;notice.textContent='';save();
     if(prefs.sound)play();else stopSound();
+  };
+  transport.onclick=()=>{
+    sound.checked=player.paused;sound.onchange();
   };
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden)stopSound();else play();
   });
   $('#prefs-reset').onclick=()=>{
     Object.assign(prefs,defaults());notice.textContent='';
-    stopSound();render();save();
+    stopSound();player.currentTime=0;render();save();
   };
   // Shift only the visual centre. A small limit keeps pointer targets easy to click.
   function resetMagnet(el){el.style.translate=''}
