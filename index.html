@@ -35,6 +35,7 @@
 <script defer src="frames.js"></script>
 <script defer src="digest.js"></script>
 <script defer src="approval.js"></script>
+<script defer src="impact-config.js"></script>
 <script defer src="impact.js"></script>
 <script defer src="architecture.js"></script>
 <script defer src="app.js"></script>
@@ -51,6 +52,8 @@
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="launch.css">
 <link rel="stylesheet" href="portfolio-tools.css">
+<link rel="stylesheet" href="impact.css">
+<script defer src="impact-view.js"></script>
 <script defer src="portfolio-tools.js"></script>
 <script defer src="commands.js"></script>
 </head>
@@ -202,7 +205,7 @@
      <span class="petals"><i></i><i></i><i></i><i></i><i></i></span>
     </span>
     <span class="case-title">Violet Group Bot<span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></span>
-    <span class="summary">Moderates busy group chats and gives members tools for stickers, media downloads and anime lookups.</span>
+    <span class="summary">Helped admins moderate group chats and gave members tools for stickers, media downloads and anime lookups.</span>
     <span class="tech">Python · Telegram · Plugins</span>
    </button>
    <button class="project" type="button" data-case="invoice" aria-haspopup="dialog" aria-label="Explore AuraBooks">
@@ -222,7 +225,34 @@
   </div>
   <section id="impact" aria-labelledby="impact-title" hidden>
    <div class="impact-head"><h3 class="eyebrow" id="impact-title">Project impact</h3><span class="impact-date"></span></div>
-   <div class="impact-stats"></div>
+   <div class="im-panel">
+    <div class="im-top">
+     <div class="im-info">
+      <div class="im-status"><span id="im-state"></span><span id="im-stamp"></span></div>
+      <h4 id="im-name"></h4>
+      <div class="im-total" aria-live="polite" aria-atomic="true"><strong id="im-number"></strong> <span id="im-unit"></span><b id="im-delta" aria-hidden="true"></b></div>
+      <p id="im-caption"></p>
+     </div>
+     <div class="im-art">
+      <canvas id="im-helix" aria-hidden="true"></canvas>
+      <div class="im-drag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-6 18-6 18 0s-12 6-15 3M5 11l-2 3-2-3"/></svg>Drag to rotate</div>
+      <button type="button" id="im-pause" aria-label="Pause rotation"></button>
+     </div>
+    </div>
+    <div class="im-choices" role="group" aria-label="Select a bot"></div>
+    <div class="im-graph">
+     <div class="im-row">
+      <h5 id="im-title"></h5>
+      <div class="im-ranges" role="group" aria-label="Chart view">
+       <button type="button" data-range="top">Top 5</button>
+       <button type="button" data-range="7" aria-label="7 days">7D</button>
+       <button type="button" data-range="30" aria-label="30 days">30D</button>
+      </div>
+     </div>
+     <div id="im-chart"></div>
+     <p id="im-detail"></p>
+    </div>
+   </div>
   </section>
   </div>
  </section>

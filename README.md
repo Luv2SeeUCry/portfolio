@@ -22,31 +22,18 @@ Press the backtick key or select **Terminal** to explore the portfolio. Try `hel
 | Screenshot Bot | Extracts video frames, reads metadata and samples a random 30-second clip. |
 | Digest Poster Bot | Generates anime posters using saved font, theme and aspect ratio preferences. |
 | Dynasty Index Bot | Uses JavaScript and SQLite on Telegram Serverless to find titles, process requests and issue temporary invites. |
-| Violet Group Bot | Helps admins moderate chats and gives members tools for media, stickers and discovery. |
+| Violet Group Bot | Archived. Helped admins moderate chats and gave members tools for media, stickers and discovery. |
 | AuraBooks | Creates PDF invoices and tracks their progress from draft to payment. |
 
 The demos run in the browser, independently of Telegram. Video files selected in the Screenshot Bot demo stay in the browser. Playback and frame extraction depend on browser codec support.
 
 ## Project statistics
 
-`impact.js` supplies the project overview, results section, terminal and recruiter profile. The default figures are a snapshot from 1 January 2027. To update them manually, edit `snapshot` and `snapshotDay` together. Users are counted separately for each bot because their audiences can overlap.
+The project explorer, terminal (try `stats index`), project details and recruiter page all read the same aggregate reports. Users are counted separately for each bot. Violet is an archive. Digest runs on demand and counts each successful poster delivery, including alternate exports.
 
-For automatic updates, set `feedURL` in `impact.js` to a read-only HTTPS endpoint that returns JSON. If the endpoint is on another origin, allow the portfolio origin to read it. Keep write access and bot tokens on the server. Publish only aggregated counts and the time each bot last reported them.
+`impact-config.js` contains the public HTTPS Worker origin only. Leave it empty to use the 1 January 2027 snapshot. Violet's last recorded figures are undated. The browser listens on `/live` and can fall back to `GET /stats` if WebSockets fail. Only connected Index and Approval reports less than five minutes old qualify as live. A disconnected browser retains the last measurements. Server credentials belong outside this repository.
 
-| JSON key | Required count fields |
-| --- | --- |
-| `violet` | `users`, `groups` |
-| `index` | `users`, `titles` |
-| `approval` | `approvals` (total), `communities` (active), `today` (since midnight in India) |
-| `posters` | `posters` |
-
-Each object also needs an `updatedAt` timestamp in ISO 8601 format with a time zone. For example, a response containing only the index bot could look like this.
-
-```json
-{"index":{"users":1015,"titles":600,"updatedAt":"2027-01-01T16:00:00Z"}}
-```
-
-With a feed configured, the browser checks on load, once a minute while visible and when the tab becomes visible again. It uses the dated snapshot for each missing, invalid or stale report. Reports expire after five minutes. Use a fresh measurement timestamp even when a count stays the same.
+The chart uses the latest report for each date in India. It shows cumulative users or posters and daily approval counts. Empty slots are missing observations. A partial day shows the count at the most recent sync. The helix represents the selected total, sampling at most 2,400 points. It pauses off screen and respects reduced motion.
 
 ## Run locally
 

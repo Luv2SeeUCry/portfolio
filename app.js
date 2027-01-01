@@ -106,8 +106,8 @@ const projectData={
     stack:['JavaScript','Telegram Serverless','SQLite']
   },
   violet:{
-    title:'Violet Group Bot',local:true,type:'Telegram bot · Runs locally',handle:'Violet_GroupBot',
-    story:['I built Violet for my Telegram community. Admins use it to keep the chat readable, and members use it to share media, find stories and play games.','I split the bot into Python plugins so I can change how one feature works without rewriting the others.'],
+    title:'Violet Group Bot',type:'Telegram bot · Archived',
+    story:['I built Violet for my Telegram community. Admins used it to keep the chat readable, and members used it to share media, find stories and play games.','I split the bot into Python plugins so I can change how one feature works without rewriting the others.'],
     stack:['Python','Telegram','Modular plugins']
   },
   invoice:{

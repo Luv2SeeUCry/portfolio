@@ -67,6 +67,13 @@
           });
         }
         break;
+      case 'stats index':case 'stats approval':case 'stats posters':case 'stats violet':{
+        const id=command.split(' ')[1];
+        line(output,portfolioImpact.describe(id).title,'shell-bright');
+        line(output,portfolioImpact.note(id));
+        break;
+      }
+      case 'stats':
       case 'impact':
         for(const [title,figures] of portfolioImpact.all()){
           line(output,title,'shell-bright');
