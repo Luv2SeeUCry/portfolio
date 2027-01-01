@@ -33,6 +33,9 @@ function showToast(message){
     for(const [key,p] of Object.entries(projectData)){
       add(p.title,'Project',p.handle||p.type.includes('bot')?'bot':'work',()=>project(key,false),[...p.stack,p.handle||'','live demo',p.type].join(' '));
     }
+    add('Open terminal','Tools','prompt-icon',()=>$('#open-terminal').click(),'shell console command line');
+    add('Recruiter mode','Profile','work',()=>location.assign($('#recruiter-link').href),'hiring overview dhruv mehta');
+    add('Project impact','Section','grid',()=>navigate('#impact'),'stats results metrics tests');
     add('Download résumé','PDF','download',()=>$('.resume-link').click(),'cv resume dhruv mehta');
     add('Copy email address','Contact','copy',async()=>{
       const address=$('.email').textContent.trim();
@@ -123,6 +126,7 @@ function showToast(message){
   function toggle(){
     if(panel.open){panel.close();return}
     $('#intro-film[open]')?.close();
+    $('#terminal[open]')?.close();
     showMenu(false);field.value='';panel.showModal();field.focus({preventScroll:true});filter();
   }
   opener.onclick=toggle;

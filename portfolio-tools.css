@@ -1,0 +1,96 @@
+/* Secondary actions stay separate from the primary project buttons. */
+.shortcuts{display:flex;align-items:center;gap:18px;margin-top:13px;width:fit-content}
+.shortcuts :is(a,button){display:inline-flex;align-items:center;gap:8px;font-size:.92rem;letter-spacing:-.02em;line-height:1.3;min-height:44px;color:var(--dim);border-radius:6px}
+.shortcuts svg{width:18px;height:18px;color:var(--accent)}
+.shortcuts span{height:14px;width:1px;background:color-mix(in srgb,var(--accent) 32%,transparent)}
+.shortcuts :is(a,button):hover{color:var(--text)}
+.animate .intro .shortcuts{animation-delay:.44s}
+#impact{margin:clamp(64px,7vw,106px) 0 0;scroll-margin-top:110px}
+#impact .impact-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+#impact h3{margin:0}
+.impact-date,.impact-stats small{font-size:.82rem;color:var(--dim)}
+.impact-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);padding-block:32px}
+.impact-stats article{display:flex;flex-direction:column;gap:11px;align-items:start;padding:0 clamp(12px,2.2vw,38px)}
+.impact-stats article+article{border-left:1px solid var(--line)}
+.impact-stats article:first-child{padding-left:0}
+.impact-stats article:last-child{padding-right:0}
+.impact-stats h4{font-weight:400;font-size:1rem;letter-spacing:-.02em;margin:0}
+.impact-stats strong{color:var(--text);font-size:clamp(2.25rem,3.4vw,3.55rem);letter-spacing:-.068em;line-height:1.12}
+.impact-stats strong span{font-size:clamp(.88rem,1.15vw,1.13rem);letter-spacing:-.03em;font-weight:400;color:var(--accent)}
+.impact-stats p{font-size:.93rem;line-height:1.5;color:var(--dim)}
+#view-note .project-result{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.93rem;color:var(--accent);line-height:1.55}
+@media(max-width:960px){
+ .impact-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px;padding-block:24px}
+ .impact-stats article:nth-child(odd){border:0;padding-left:0}
+ .impact-stats article:nth-child(even){padding-right:0}
+}
+@media(max-width:720px){
+ .shortcuts{gap:14px;margin-top:9px}
+ .shortcuts :is(a,button){font-size:.865rem;color:var(--text);text-shadow:0 2px 6px var(--bg)}
+ .shortcuts svg{width:16px}
+ #impact .impact-head{gap:8px}
+ #impact h3{font-size:.73rem;letter-spacing:.1em;gap:8px}
+ #impact h3:before{width:18px}
+ .impact-date{font-size:.75rem}
+ .impact-stats h4{font-size:.855rem;line-height:1.32}
+ .impact-stats article{gap:8px}
+ .impact-stats strong{font-size:clamp(1.7rem,7.6vw,2.25rem)}
+ .impact-stats strong span{font-size:.79rem}
+ .impact-stats p,.impact-stats small{font-size:.8rem}
+}
+@media(max-width:350px){
+ .impact-stats h4{min-height:2.64em}
+ .impact-stats strong span{display:block;margin-top:5px}
+}
+/* A keyboard-accessible dialog, with command buttons for touch users. */
+#terminal{
+ --surface:color-mix(in srgb,var(--bg) 76%,var(--ink));
+ width:min(680px,94vw);height:min(506px,86dvh);max-height:calc(100dvh - 24px);
+ margin:auto;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+ background:var(--surface);color:var(--text);box-shadow:0 30px 110px #000b,0 0 64px var(--lift);
+ font:400 .95rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+#terminal[open]{display:flex;flex-direction:column}
+#terminal::backdrop{background:#04030bc4;backdrop-filter:blur(7px)}
+.shell-title,#terminal-form,.shell-hints{display:flex;align-items:center;flex:none;gap:12px;padding:0 23px}
+.shell-title{background:var(--lift);border-bottom:1px solid var(--line);height:58px}
+.shell-title>svg{color:var(--accent);stroke-width:2.4;width:22px;height:22px}
+#terminal h2{font:700 1rem/1.2 Inter,system-ui,sans-serif;letter-spacing:-.025em;margin:0;color:var(--text)}
+#terminal-close,#terminal-form button{margin-left:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:10px}
+#terminal-close:hover,#terminal-form button:hover{background:var(--lift)}
+#terminal-log{flex:1;position:relative;overflow:auto;overscroll-behavior:contain;padding:24px;overflow-wrap:anywhere;color:var(--dim);scrollbar-color:var(--line) transparent}
+#terminal-log:focus-visible{outline-offset:-3px}
+#terminal-log a{display:block;width:fit-content;max-width:100%;padding-block:6px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#terminal-log a:hover{color:var(--text)}
+.shell-entry{padding-block:13px}
+.shell-welcome{font:700 1.4rem/1.4 Inter,sans-serif;letter-spacing:-.035em;color:var(--text);margin-bottom:7px}
+.shell-command{font-weight:700;color:var(--accent);margin-bottom:6px}
+.shell-bright{margin-top:10px;font-weight:700;color:var(--text)}
+.shell-muted{font-size:.82rem;color:var(--dim)}
+.shell-choices{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px}
+.shell-choices button{border:1px solid var(--line);background:var(--lift);padding:7px 13px;min-height:40px;color:var(--accent);border-radius:9px}
+.shell-choices button:hover{color:var(--bg);background:var(--accent)}
+#terminal-form{border-top:1px solid var(--line);padding-block:10px;gap:9px;background:color-mix(in srgb,var(--ink) 60%,transparent)}
+#terminal-form label{white-space:nowrap;color:var(--accent);font-weight:700}
+#terminal-form b{color:var(--text)}
+#terminal-form button{color:var(--accent);flex:none}
+#terminal-input{flex:1;min-width:0;padding:7px 0;border:none;background:transparent;color:var(--text);caret-color:var(--accent);font:inherit;font-size:16px}
+#terminal-input::placeholder{color:var(--dim)}
+#terminal-input:focus{outline:none}
+#terminal-form:focus-within{border-top-color:var(--accent)}
+.shell-hints{font:400 .8rem/1.35 Inter,sans-serif;gap:22px;padding-block:11px;color:var(--dim)}
+@media(max-width:560px){
+ #terminal{height:min(570px,91dvh);font-size:.85rem}
+ .shell-title,#terminal-form{padding-inline:14px 7px}
+ #terminal-log{padding:18px 15px}
+ .shell-hints,#terminal-form label span{display:none}
+ .shell-choices{gap:7px}
+ .shell-choices button{padding-inline:10px}
+ .shell-welcome{font-size:1.18rem}
+}
+@media(max-height:460px){
+ #terminal{height:calc(100dvh - 20px);max-height:calc(100dvh - 20px)}
+ .shell-hints{display:none}
+ .shell-title{height:44px}
+ #terminal-form{padding-block:3px}
+}

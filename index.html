@@ -35,6 +35,7 @@
 <script defer src="frames.js"></script>
 <script defer src="digest.js"></script>
 <script defer src="approval.js"></script>
+<script defer src="impact.js"></script>
 <script defer src="architecture.js"></script>
 <script defer src="app.js"></script>
 <link rel="stylesheet" href="scenes.css">
@@ -49,6 +50,8 @@
 <script defer src="preferences.js"></script>
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="launch.css">
+<link rel="stylesheet" href="portfolio-tools.css">
+<script defer src="portfolio-tools.js"></script>
 <script defer src="commands.js"></script>
 </head>
 <body>
@@ -74,6 +77,7 @@
  <symbol id="palette" viewBox="0 0 24 24"><path d="M2 12a10 10 0 1 1 20 0q0 3-3 3h-3q-3 0-2 3 2 4-2 4A10 10 0 0 1 2 12Z"/><path stroke-width="3" d="M7 10h.1M12 7h.1M17 10h.1"/></symbol>
  <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
  <symbol id="branch" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></symbol>
+ <symbol id="prompt-icon" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7"/></symbol>
  <symbol id="bars" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
 </svg>
 <dialog autofocus id="intro-film" aria-label="Portfolio intro">
@@ -126,6 +130,11 @@
      <a href="#contact" class="pill glass say-hi"><svg aria-hidden="true"><use href="#mail"/></svg>Get in touch</a>
      <a href="Dhruv-Mehta-Resume.pdf" class="pill glass resume-link" download="Dhruv-Mehta-Resume.pdf" aria-label="Download résumé (PDF)"><svg aria-hidden="true"><use href="#download"/></svg>Résumé</a>
     </div>
+    <div class="shortcuts">
+     <button type="button" id="open-terminal" aria-haspopup="dialog" aria-controls="terminal" title="Open terminal (backtick)"><svg aria-hidden="true"><use href="#prompt-icon"/></svg>Terminal</button>
+     <span aria-hidden="true"></span>
+     <a href="recruiter.html" id="recruiter-link"><svg aria-hidden="true"><use href="#work"/></svg>Recruiter mode</a>
+    </div>
    </div>
   </div>
   <div class="wrap horizon">
@@ -146,7 +155,7 @@
    <p class="work-lede">Try each project in your browser. The demos work without a Telegram account.</p>
   </div>
   <div class="projects">
-   <article class="project" data-case="approval"><button class="open-card" type="button" aria-haspopup="dialog" aria-label="Explore Auto Approval Bot">
+   <button class="project" type="button" data-case="approval" aria-haspopup="dialog" aria-label="Explore Auto Approval Bot">
     <span class="cover approval-cover art-pair" aria-hidden="true">
      <img src="assets/approval-umbrella.webp" srcset="assets/approval-umbrella-compact.webp 800w, assets/approval-umbrella.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
      <img class="alternate" src="assets/approval-butterfly.webp" srcset="assets/approval-butterfly-compact.webp 800w, assets/approval-butterfly.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
@@ -154,9 +163,8 @@
     </span>
     <span class="case-title">Auto Approval Bot<span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></span>
     <span class="summary">Approves Telegram join requests using rules set by each community. Try a photo check or a private confirmation.</span>
-    </button>
-    <a class="tech bot-name" href="https://t.me/DynastyAutoAcceptorBot" target="_blank" rel="noopener noreferrer">@DynastyAutoAcceptorBot <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-   </article>
+    <span class="tech">JavaScript · Telegram · Serverless</span>
+   </button>
    <button class="project" type="button" data-case="frames" aria-haspopup="dialog" aria-label="Explore Screenshot Bot">
     <span class="cover framecover art-pair" aria-hidden="true">
      <img src="assets/luffy-straw-hat.webp" srcset="assets/luffy-straw-hat-compact.webp 800w, assets/luffy-straw-hat.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
@@ -185,7 +193,7 @@
     </span>
     <span class="case-title">Dynasty Index Bot<span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></span>
     <span class="summary">Finds anime by English or romaji title and creates five-minute invites for private Telegram channels.</span>
-    <span class="tech">@DynastyIndexBot</span>
+    <span class="tech">JavaScript · Telegram · SQLite</span>
    </button>
    <button class="project" type="button" data-case="violet" aria-haspopup="dialog" aria-label="Explore Violet Group Bot">
     <span class="cover violetcover art-pair" aria-hidden="true">
@@ -195,7 +203,7 @@
     </span>
     <span class="case-title">Violet Group Bot<span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></span>
     <span class="summary">Moderates busy group chats and gives members tools for stickers, media downloads and anime lookups.</span>
-    <span class="tech">@Violet_GroupBot</span>
+    <span class="tech">Python · Telegram · Plugins</span>
    </button>
    <button class="project" type="button" data-case="invoice" aria-haspopup="dialog" aria-label="Explore AuraBooks">
     <span class="cover auracover" aria-hidden="true">
@@ -212,6 +220,10 @@
     <span class="tech">Django · PostgreSQL · JavaScript</span>
    </button>
   </div>
+  <section id="impact" aria-labelledby="impact-title" hidden>
+   <div class="impact-head"><h3 class="eyebrow" id="impact-title">Project impact</h3><span class="impact-date"></span></div>
+   <div class="impact-stats"></div>
+  </section>
   </div>
  </section>
  <section id="about" class="story-chapter">
@@ -323,6 +335,20 @@
  </div>
 </aside>
 <div id="toast" role="status"></div>
+<dialog id="terminal" aria-labelledby="terminal-title">
+ <div class="shell-title">
+  <svg aria-hidden="true"><use href="#prompt-icon"/></svg>
+  <h2 id="terminal-title">Portfolio terminal</h2>
+  <button type="button" id="terminal-close" aria-label="Close terminal"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+ </div>
+ <div id="terminal-log" role="log" aria-label="Terminal output" aria-live="polite" tabindex="0"></div>
+ <form id="terminal-form" autocomplete="off">
+  <label for="terminal-input">dhruv<span>@surat</span> <b>~ $</b></label>
+  <input id="terminal-input" aria-label="Terminal command" type="text" maxlength="120" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Type help" enterkeyhint="go">
+  <button type="submit" aria-label="Run command"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v10H4m5-5-5 5 5 5"/></svg></button>
+ </form>
+ <div class="shell-hints"><span>Tab to complete</span><span>↑ ↓ History</span><span>Esc to close</span></div>
+</dialog>
 <dialog id="commands" aria-label="Command palette">
  <div class="cmd-search"><svg aria-hidden="true"><use href="#search"/></svg>
   <input id="query" aria-label="Search commands" type="text" autocomplete="off" spellcheck="false" placeholder="Search projects, skills or actions…" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="results">

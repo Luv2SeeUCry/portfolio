@@ -273,7 +273,7 @@ cards.forEach((card,i)=>{
   const id=card.dataset.case;
   const tab=createNode('button',shortNames[id]);
   tab.type='button';tab.setAttribute('aria-label','Show '+projectData[id].title);
-  ($('.open-card',card)||card).addEventListener('click',()=>openProject(id,$('.cover',card)));
+  card.addEventListener('click',()=>openProject(id,$('.cover',card)));
   tab.addEventListener('click',()=>openProject(id));
   tabs.append(tab);
 });

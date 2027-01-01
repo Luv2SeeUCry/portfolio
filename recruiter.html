@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#f8f8fc">
+ <title>Dhruv Mehta · Full-Stack Developer | Recruiter profile</title>
+ <meta name="description" content="Dhruv Mehta, full-stack developer in Surat, India. Explore his React, Django and Python work, internship experience and résumé.">
+ <meta property="og:title" content="Dhruv Mehta · Full-Stack Developer">
+ <meta property="og:description" content="Experience, selected projects, technical skills and résumé. Based in Surat, India.">
+ <meta property="og:type" content="profile">
+ <meta property="og:url" content="https://luv2seeucry.github.io/portfolio/recruiter.html">
+ <meta property="og:image" content="https://luv2seeucry.github.io/portfolio/assets/portfolio-preview.jpg">
+ <link rel="icon" href="assets/eye.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="recruiter.css">
+ <script defer src="impact.js"></script>
+</head>
+<body>
+ <header>
+  <a href="./#home" class="home"><img src="assets/eye.svg" width="44" height="44" alt="">Full portfolio</a>
+  <div class="buttons">
+   <button id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l4-4a4.24 4.24 0 0 0-6-6l-2 2m2 4a4 4 0 0 0-6 0l-4 4a4.24 4.24 0 0 0 6 6l2-2"/></svg><span>Copy link</span></button>
+   <a class="download" href="Dhruv-Mehta-Resume.pdf" download="Dhruv-Mehta-Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg><span>Download résumé</span></a>
+  </div>
+  <div id="status" role="status"></div>
+ </header>
+ <main>
+  <div class="profile">
+   <div>
+    <p class="availability">Open to opportunities</p>
+    <h1>Dhruv Mehta<span>.</span></h1>
+    <p class="role">Full-Stack Developer</p>
+    <p class="intro">I build web applications with React and Django and automate media processing and community workflows with Python and JavaScript.</p>
+   </div>
+   <address>
+    <span>Surat, Gujarat, India</span>
+    <a href="mailto:dhruvmehta3010@gmail.com">dhruvmehta3010@gmail.com</a>
+    <div><a href="https://www.linkedin.com/in/dhruv-mehta3010/">LinkedIn</a><a href="https://github.com/Luv2SeeUCry">GitHub</a><a href="https://t.me/Luv2SeeUCry">Telegram</a></div>
+   </address>
+  </div>
+  <div class="columns">
+   <div>
+    <section>
+     <h2>Experience</h2>
+     <h3>Software Developer Intern</h3>
+     <p class="meta">MetaStack Web Technologies · Remote</p>
+     <p class="dates"><time datetime="2025-06-25">25 Jun 2025</time> – <time datetime="2026-03-21">21 Mar 2026</time></p>
+     <p>Worked on React interfaces and Django REST APIs, including Google OAuth 2.0 sign-in.</p>
+    </section>
+    <section class="work">
+     <h2>Selected projects</h2>
+     <article>
+      <h3><a href="./#aurabooks">AuraBooks</a></h3>
+      <p class="meta">Django · PostgreSQL · JavaScript</p>
+      <p>Migrated an invoicing app from Node.js to Django. The dashboard tracks drafts, sent invoices and payments, with PDF export for clients.</p>
+     </article>
+     <article>
+      <h3><a href="./#dynasty-index-bot">Dynasty Index Bot</a></h3>
+      <p class="meta">JavaScript · SQLite · Telegram Serverless</p>
+      <p>Moved a community catalog from MongoDB to SQLite. Members search in English or romaji and receive private invites that expire after five minutes.</p>
+     </article>
+     <article>
+      <h3><a href="./#screenshot-bot">Screenshot Bot</a></h3>
+      <p class="meta">Python · FFmpeg · Docker</p>
+      <p>Automated frame extraction, video sampling and metadata inspection. The bot deletes temporary files after delivery.</p>
+     </article>
+     <a class="more" href="./#projects">Explore all six project demos</a>
+    </section>
+   </div>
+   <div>
+    <section>
+     <h2>Technical skills</h2>
+     <dl>
+      <dt>Web development</dt>
+      <dd>React, JavaScript, HTML, CSS, Django, Django REST Framework, Node.js, Express</dd>
+      <dt>Automation</dt>
+      <dd>Python, aiogram, Pyrogram, FFmpeg, Pillow, Telegram Serverless</dd>
+      <dt>Databases and tools</dt>
+      <dd>PostgreSQL, MySQL, SQLite, MongoDB, Docker, Git, Postman</dd>
+     </dl>
+    </section>
+    <section>
+     <h2>Education</h2>
+     <h3>M.Sc. in Information Technology</h3>
+     <p class="meta">Veer Narmad South Gujarat University, Surat</p>
+     <p>Five-year integrated program</p>
+     <p class="dates">Expected graduation · 2028</p>
+    </section>
+    <section id="impact" aria-labelledby="recruiter-impact" hidden>
+     <h2 id="recruiter-impact">Project impact</h2>
+     <div class="impact-stats"></div>
+     <p class="impact-date"></p>
+    </section>
+    <section>
+     <h2>Availability</h2>
+     <p>Open to internships, developer roles and freelance projects in web development and automation.</p>
+     <a class="more" href="mailto:dhruvmehta3010@gmail.com">Email Dhruv</a>
+    </section>
+   </div>
+  </div>
+ </main>
+ <script>
+  const share=document.getElementById('share'),statusLine=document.getElementById('status');
+  let hideStatus;
+  share.hidden=false;
+  share.onclick=async()=>{
+    clearTimeout(hideStatus);
+    try{
+      await navigator.clipboard.writeText(new URL('recruiter.html',location.href).href);
+      statusLine.textContent='Recruiter link copied';
+    }catch{
+      statusLine.textContent='Copy this page’s address from your browser.';
+    }
+    hideStatus=setTimeout(()=>statusLine.textContent='',3500);
+  };
+ </script>
+</body>
+</html>

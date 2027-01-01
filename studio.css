@@ -1,9 +1,4 @@
-.open-card{display:flex;flex-direction:column;align-items:start;text-align:left;width:100%;border-radius:22px 22px 0 0}
-.bot-name{display:inline-flex;align-items:center;gap:5px;min-height:28px;max-width:100%;overflow-wrap:anywhere}
-.bot-name svg{width:15px}
-.bot-name:hover{text-decoration:underline;text-underline-offset:4px}
-.animate .open-card:focus-visible .art-pair .alternate{opacity:1}
-.project .tech:not(.bot-name){line-height:28px}
+.project .tech{line-height:28px}
 #bot-link .pill{max-width:100%;height:auto;min-height:44px;overflow-wrap:anywhere;line-height:1.3;padding-block:8px}
 #details{--tabs:72px}
 #details [hidden],#deck [hidden]{display:none!important}

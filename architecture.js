@@ -84,7 +84,14 @@ const projectViews=(()=>{
  function displayNote(){
    note.replaceChildren();
    if(view==='story'){
-     note.append(createNode('p',$('.project[data-case="'+dialog.dataset.project+'"] .summary').textContent));
+     const id=dialog.dataset.project;
+     note.append(createNode('p',$('.project[data-case="'+id+'"] .summary').textContent));
+     const result=portfolioImpact.note(id);
+     if(result){
+       const metric=createNode('p',result,'project-result');
+       metric.dataset.impactNote=id;
+       note.append(metric);
+     }
    }else if(view==='demo'){
      note.append(createNode('p',info.try));
      const meter=createNode('button','','mini-flow');
