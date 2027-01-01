@@ -40,7 +40,7 @@ On Windows, you can use `py -m http.server 8000 --bind 127.0.0.1`. Open [the loc
 - Edit page content, navigation, timeline and sharing metadata in `index.html`. Project details live in `app.js`.
 - The join request simulator, catalog, poster editor and video demo use `approval.js`, `dynasty.js`, `digest.js` and `frames.js`.
 - `architecture.js` describes the project flows. `commands.js` builds the searchable palette from the page and project data.
-- `launch.js` and `launch.css` show the opening skyline on the homepage. Skip it with Escape or replay it from the footer or command palette. Reduced motion and direct links into the portfolio bypass the intro.
+- `launch.js` and `launch.css` show the opening skyline on the homepage. Skip it with Escape or replay it from the command palette. Reduced motion and direct links into the portfolio bypass the intro.
 - `preferences.js` and `motion.js` control personalization and animation. The CSS files handle the layout, responsive styles and project views.
 - Open [Lost in Night City](404.html) to preview the custom error page. If you move this site to a different GitHub Pages project, update the base path in `404.html` to match.
 - `secrets.js` saves theme discoveries in the visitor’s browser. Resetting preferences keeps discovered themes available.

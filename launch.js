@@ -76,7 +76,6 @@
     window.scrollTo({top:0,behavior:'instant'});
     run(true);
   };
-  document.addEventListener('DOMContentLoaded',()=>{document.getElementById('replay').onclick=window.replayIntro});
   const homepage=!location.hash||location.hash==='#home';
   const back=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
   if(homepage&&!back&&!(initial.reduced??reduce.matches))run();
