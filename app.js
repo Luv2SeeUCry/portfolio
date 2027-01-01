@@ -77,6 +77,13 @@ function tellTime(){
 tellTime();setInterval(tellTime,15000);
 
 const projectData={
+  approval:{
+    title:'Auto Approval Bot',type:'Telegram bot · Serverless',
+    story:['I built this bot so each community can set its own rules for new join requests. Channels use instant approval. Groups can also set a delay, check for a visible profile photo or ask people to confirm privately.',
+      'If a photo is hidden or the four-minute confirmation expires, the request stays pending for an admin. The bot never declines it.',
+      'Changing the rule pauses approvals and cancels scheduled actions, so old requests aren’t processed under new rules.'],
+    stack:['JavaScript','Telegram Serverless','Task queues']
+  },
   frames:{
     title:'Screenshot Bot',type:'Telegram bot · Runs locally',
     story:['I built this bot to preview large videos in Telegram. I start Docker Desktop to run the local Bot API server, then send the bot a video.',
@@ -210,9 +217,9 @@ function violetDemo(){
   demo.append(painting,controls,tools,example);
   showAudience(0);
 }
-const demos={frames:frameDemo,posters:posterDemo,index:indexDemo,violet:violetDemo,invoice:invoiceDemo};
+const demos={approval:approvalDemo,frames:frameDemo,posters:posterDemo,index:indexDemo,violet:violetDemo,invoice:invoiceDemo};
 const cards=$$('.project');
-const shortNames=['Screenshot','Digest','Dynasty','Violet','AuraBooks'];
+const shortNames={approval:'Approval',frames:'Screenshot',posters:'Digest',index:'Dynasty',violet:'Violet',invoice:'AuraBooks'};
 const tabs=$('#project-tabs');
 function openProject(id,origin){
     const from=origin&&!paused&&!dlg.open?origin.getBoundingClientRect():null;
@@ -260,7 +267,7 @@ function openProject(id,origin){
 }
 cards.forEach((card,i)=>{
   const id=card.dataset.case;
-  const tab=createNode('button',shortNames[i]);
+  const tab=createNode('button',shortNames[id]);
   tab.type='button';tab.setAttribute('aria-label','Show '+projectData[id].title);
   card.addEventListener('click',()=>openProject(id,$('.cover',card)));
   tab.addEventListener('click',()=>openProject(id));
@@ -497,7 +504,7 @@ for(const project of $$('.project')){
 }
 
 // Keep the project directly shareable, with the gallery behind it on close.
-const linkedProjects=new Map([['#screenshot-bot','frames'],['#digest-poster-bot','posters'],['#dynasty-index-bot','index'],['#violet-group-bot','violet']]);
+const linkedProjects=new Map([['#auto-approval-bot','approval'],['#screenshot-bot','frames'],['#digest-poster-bot','posters'],['#dynasty-index-bot','index'],['#violet-group-bot','violet']]);
 function showLinkedProject(){
   const project=linkedProjects.get(location.hash);
   if(!project)return;

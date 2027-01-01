@@ -1,14 +1,20 @@
 'use strict';
 (()=>{
   const panel=$('#settings'),trigger=$('#customize'),sound=$('#ambient'),cursor=$('#pointer'),reduce=$('#reduce');
-  const player=$('#night-rain'),notice=$('#pref-message'),options=$$('input[name="color-theme"]',panel);
+  const player=$('#ambience'),notice=$('#pref-message'),options=$$('input[name="color-theme"]',panel);
+  const levelRow=$('#level-row'),level=$('#level'),readout=$('output',levelRow);
   const key='luv2seeucry.preferences.v1';
-  const defaults=()=>({theme:'purple',sound:false,cursor:true,reduced:null});
+  const defaults=()=>({theme:'purple',sound:false,volume:38,cursor:true,reduced:null});
   const prefs=defaults();
   try{
     const saved=JSON.parse(localStorage.getItem(key));
     if(options.some(o=>o.value===saved?.theme))prefs.theme=saved.theme;
-    for(const setting of ['sound','cursor','reduced'])if(typeof saved?.[setting]==='boolean')prefs[setting]=saved[setting];
+    for(const setting of ['cursor','reduced'])if(typeof saved?.[setting]==='boolean')prefs[setting]=saved[setting];
+    // An earlier choice to hear rain doesn't opt a visitor into music.
+    if(Number.isInteger(saved?.volume)&&saved.volume>=1&&saved.volume<=100){
+      prefs.volume=saved.volume;
+      prefs.sound=saved.sound===true;
+    }
   }catch{}
   function save(){
     try{localStorage.setItem(key,JSON.stringify(prefs))}
@@ -28,6 +34,8 @@
       $$('.magnet').forEach(resetMagnet);
     }
     sound.checked=prefs.sound;
+    levelRow.hidden=!prefs.sound;
+    applyVolume();
   }
   function show(){
     showMenu(false);
@@ -47,7 +55,12 @@
   motion.addEventListener('click',()=>adjustMotion(!paused));
   reduced.addEventListener('change',()=>{if(prefs.reduced===null)render()});
   cursor.onchange=()=>{prefs.cursor=cursor.checked;render();save()};
-  player.volume=.48;
+  function applyVolume(){
+    level.value=prefs.volume;
+    readout.value=prefs.volume+'%';
+    player.volume=prefs.volume/100;
+  }
+  level.oninput=()=>{prefs.volume=Number(level.value);applyVolume();save()};
   let restoring=false;
   function stopSound(){
     restoring=false;player.pause();trigger.classList.remove('audible');
@@ -57,7 +70,7 @@
   function play(){
     if(!prefs.sound||document.hidden)return;
     player.play().then(()=>{
-      if(!prefs.sound){stopSound();return}
+      if(!prefs.sound||document.hidden){stopSound();return}
       trigger.classList.add('audible');restoring=false;
     }).catch(error=>{
       if(!prefs.sound||error.name==='AbortError')return;
@@ -67,7 +80,7 @@
         document.addEventListener('keydown',resume,{once:true,capture:true});
       }else{
         prefs.sound=false;stopSound();render();save();
-        notice.textContent='Rain audio couldn’t play. Try enabling it again.';
+        notice.textContent='Music couldn’t play. Try enabling it again.';
       }
     });
   }
@@ -77,7 +90,7 @@
     play();
   }
   sound.onchange=()=>{
-    prefs.sound=sound.checked;notice.textContent='';save();
+    prefs.sound=sound.checked;levelRow.hidden=!prefs.sound;notice.textContent='';save();
     if(prefs.sound)play();else stopSound();
   };
   document.addEventListener('visibilitychange',()=>{

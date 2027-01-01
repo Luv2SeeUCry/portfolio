@@ -33,6 +33,7 @@
 <script defer src="dynasty.js"></script>
 <script defer src="frames.js"></script>
 <script defer src="digest.js"></script>
+<script defer src="approval.js"></script>
 <script defer src="app.js"></script>
 <link rel="stylesheet" href="scenes.css">
 <link rel="stylesheet" href="showcase.css">
@@ -40,6 +41,7 @@
 <link rel="stylesheet" href="digest.css">
 <link rel="stylesheet" href="frames.css">
 <link rel="stylesheet" href="experience.css">
+<link rel="stylesheet" href="approval.css">
 <script defer src="motion.js"></script>
 <script defer src="preferences.js"></script>
 </head>
@@ -116,13 +118,23 @@
   <div class="work-title">
    <p class="eyebrow">Portfolio</p>
    <h2>Selected projects<span>.</span></h2>
-   <p class="work-lede">I run these projects locally. You can try the browser demos even when my Telegram bots are offline.</p>
+   <p class="work-lede">Try each project in your browser. The demos work without a Telegram account.</p>
   </div>
   <div class="projects">
+   <button class="project" type="button" data-case="approval" aria-haspopup="dialog" aria-label="Explore Auto Approval Bot">
+    <span class="cover approval-cover art-pair" aria-hidden="true">
+     <img src="assets/approval-umbrella.webp" srcset="assets/approval-umbrella-compact.webp 800w, assets/approval-umbrella.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
+     <img class="alternate" src="assets/approval-butterfly.webp" srcset="assets/approval-butterfly-compact.webp 800w, assets/approval-butterfly.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
+     <span class="petals"><i></i><i></i><i></i><i></i><i></i></span>
+    </span>
+    <span class="case-title">Auto Approval Bot<span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></span>
+    <span class="summary">Approves Telegram join requests using rules set by each community. Try a photo check or a private confirmation.</span>
+    <span class="tech">JavaScript · Telegram Serverless</span>
+   </button>
    <button class="project" type="button" data-case="frames" aria-haspopup="dialog" aria-label="Explore Screenshot Bot">
     <span class="cover framecover art-pair" aria-hidden="true">
-     <img src="assets/luffy-straw-hat.webp" srcset="assets/luffy-straw-hat-compact.webp 800w, assets/luffy-straw-hat.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 620px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
-     <img class="alternate" src="assets/luffy-gear-five.webp" srcset="assets/luffy-gear-five-compact.webp 800w, assets/luffy-gear-five.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 620px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
+     <img src="assets/luffy-straw-hat.webp" srcset="assets/luffy-straw-hat-compact.webp 800w, assets/luffy-straw-hat.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
+     <img class="alternate" src="assets/luffy-gear-five.webp" srcset="assets/luffy-gear-five-compact.webp 800w, assets/luffy-gear-five.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
      <span class="petals"><i></i><i></i><i></i><i></i><i></i></span>
     </span>
     <span class="case-title">Screenshot Bot<span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></span>
@@ -131,8 +143,8 @@
    </button>
    <button class="project" type="button" data-case="posters" aria-haspopup="dialog" aria-label="Explore Digest Poster Bot">
     <span class="cover postercover art-pair" aria-hidden="true">
-     <img src="assets/digest/bleach-petals.webp" srcset="assets/digest/bleach-petals-compact.webp 800w, assets/digest/bleach-petals.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 620px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
-     <img class="alternate" src="assets/digest/bleach-dusk.webp" srcset="assets/digest/bleach-dusk-compact.webp 800w, assets/digest/bleach-dusk.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 620px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
+     <img src="assets/digest/bleach-petals.webp" srcset="assets/digest/bleach-petals-compact.webp 800w, assets/digest/bleach-petals.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
+     <img class="alternate" src="assets/digest/bleach-dusk.webp" srcset="assets/digest/bleach-dusk-compact.webp 800w, assets/digest/bleach-dusk.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
      <span class="petals"><i></i><i></i><i></i><i></i><i></i></span>
     </span>
     <span class="case-title">Digest Poster Bot<span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></span>
@@ -141,8 +153,8 @@
    </button>
    <button class="project" type="button" data-case="index" aria-haspopup="dialog" aria-label="Explore Dynasty Index Bot">
     <span class="cover indexcover art-pair" aria-hidden="true">
-     <img src="assets/dynasty-helmet.webp" srcset="assets/dynasty-helmet-compact.webp 800w, assets/dynasty-helmet.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 620px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
-     <img class="alternate" src="assets/dynasty-moon.webp" srcset="assets/dynasty-moon-compact.webp 800w, assets/dynasty-moon.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 620px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
+     <img src="assets/dynasty-helmet.webp" srcset="assets/dynasty-helmet-compact.webp 800w, assets/dynasty-helmet.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
+     <img class="alternate" src="assets/dynasty-moon.webp" srcset="assets/dynasty-moon-compact.webp 800w, assets/dynasty-moon.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
      <span class="petals"><i></i><i></i><i></i><i></i><i></i></span>
     </span>
     <span class="case-title">Dynasty Index Bot<span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></span>
@@ -151,8 +163,8 @@
    </button>
    <button class="project" type="button" data-case="violet" aria-haspopup="dialog" aria-label="Explore Violet Group Bot">
     <span class="cover violetcover art-pair" aria-hidden="true">
-     <img class="violet-water" src="assets/violet-water.webp" srcset="assets/violet-water-compact.webp 800w, assets/violet-water.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 620px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
-     <img class="violet-meadow alternate" src="assets/violet-meadow.webp" srcset="assets/violet-meadow-compact.webp 800w, assets/violet-meadow.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 620px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
+     <img class="violet-water" src="assets/violet-water.webp" srcset="assets/violet-water-compact.webp 800w, assets/violet-water.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
+     <img class="violet-meadow alternate" src="assets/violet-meadow.webp" srcset="assets/violet-meadow-compact.webp 800w, assets/violet-meadow.webp 1920w" sizes="(max-width: 720px) 88vw, (max-width: 1050px) 43vw, 430px" alt="" width="1920" height="1080" decoding="async" loading="lazy" fetchpriority="low">
      <span class="petals"><i></i><i></i><i></i><i></i><i></i></span>
     </span>
     <span class="case-title">Violet Group Bot<span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></span>
@@ -216,7 +228,7 @@
     <span class="step-icon"><svg aria-hidden="true"><use href="#bot"/></svg></span>
     <p class="step-meta">2025 – Present · Independent projects</p>
     <h3>Telegram bots &amp; automation</h3>
-    <p>I built tools to moderate group chats, manage an anime catalog and generate posters. My video bot extracts frames and clips, then clears the temporary files.</p>
+    <p>I built a serverless bot to approve join requests for Telegram communities. My other bots moderate group chats, manage an anime catalog, generate posters and preview videos.</p>
     <a class="case-link" href="#projects">Explore the projects</a>
    </li>
    <li>
@@ -237,7 +249,7 @@
   <div class="heading"><p class="eyebrow">Skills</p><h2 id="skills-heading">My toolkit<span>.</span></h2>
    <div class="network" role="group" aria-label="Explore technologies"></div></div>
   <div class="toolkit">
-   <article><svg aria-hidden="true"><use href="#bot"/></svg><div><h3>Bots &amp; automation</h3><p>Python, aiogram, Pyrogram, FFmpeg, Pillow</p></div></article>
+   <article><svg aria-hidden="true"><use href="#bot"/></svg><div><h3>Bots &amp; automation</h3><p>Telegram Serverless, Python, aiogram, Pyrogram, FFmpeg, Pillow</p></div></article>
    <article><svg aria-hidden="true"><use href="#code"/></svg><div><h3>Web development</h3><p>React, JavaScript, HTML, CSS, Django, Django REST Framework, Node.js, Express</p></div></article>
    <article><svg aria-hidden="true"><use href="#stack"/></svg><div><h3>Databases &amp; tools</h3><p>PostgreSQL, MySQL, MongoDB, Docker, Git, Postman</p></div></article>
   </div>
@@ -280,14 +292,15 @@
  <label data-swatch="mono"><input type="radio" name="color-theme" value="mono"><i aria-hidden="true"></i>Monochrome<svg aria-hidden="true"><use href="#check"/></svg></label>
  </div></fieldset>
  <div class="settings-row"><label for="ambient"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>Ambient sound</label><input id="ambient" type="checkbox" role="switch" aria-describedby="sound-label"></div>
- <p id="sound-label">Night rain</p>
+ <p id="sound-label">Orbit After Dark · Original synth loop</p>
+ <label id="level-row" hidden>Volume<input id="level" type="range" min="1" max="100" value="38"><output for="level">38%</output></label>
  <div class="settings-row"><label for="reduce"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h10m-12 6h7m-5 6h10M15 9v6m5-6v6"/></svg>Reduced motion</label><input type="checkbox" id="reduce" role="switch"></div>
  <div class="settings-row"><label for="pointer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3l16 9-7 1-2 7zM18 2v5m-2.5-2.5h5"/></svg>Cursor effects</label><input type="checkbox" id="pointer" role="switch" aria-describedby="cursor-label"></div>
  <p id="cursor-label" hidden>Paused while reduced motion is on.</p>
  <p id="pref-message" role="status"></p>
  <button type="button" id="prefs-reset">Reset to defaults</button>
 </dialog>
-<audio id="night-rain" loop preload="none" src="assets/night-rain.mp3"></audio>
+<audio id="ambience" loop preload="none" src="assets/orbit-after-dark.mp3"></audio>
 <dialog id="details" aria-labelledby="detail-title">
  <button type="button" class="glass circle" id="close" aria-label="Close project"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
  <div class="case-body">

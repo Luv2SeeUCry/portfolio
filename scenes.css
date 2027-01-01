@@ -21,9 +21,6 @@ header.solid .brand{box-shadow:0 0 18px #929aff29}
 .work-title h2 span{color:#86dfff;-webkit-text-fill-color:currentColor}
 .projects{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(2.35rem,3.8vw,4.5rem) clamp(1rem,1.85vw,2.15rem);margin:0}
 .project{grid-column:span 2;--lit-x:40%;--lit-y:20%;overflow:visible;outline-offset:8px}
-.project:nth-child(-n+2){grid-column:span 3}
-.project:nth-child(-n+2) .cover{aspect-ratio:1.86;font-size:min(1.32vw,20px)}
-.project:nth-child(-n+2) .case-title{font-size:clamp(1.45rem,2.3vw,2.25rem)}
 .project .summary{max-width:52ch}
 .cover{box-shadow:inset 0 0 0 1px #ffffff14,0 12px 44px -13px #02010991}
 .cover:after{content:'';pointer-events:none;position:absolute;inset:0;opacity:0;transition:opacity .28s;background:radial-gradient(ellipse 72% 82% at var(--lit-x) var(--lit-y),#fff2,transparent 78%)}
@@ -83,22 +80,19 @@ header.solid .brand{box-shadow:0 0 18px #929aff29}
 .still .sky img,.still .backdrop img,.still .splash,.still .horizon{translate:none!important;scale:none!important;opacity:1!important}
 @media(max-width:1050px){
  .work-container .projects{gap:2.2rem 1.2rem}
- .project:nth-child(-n+2) .cover{font-size:1.44vw}
  .about .heading,.about .bio{max-width:53%}
  .moonlit img{object-position:58% 28%}
  .moonlit:after{background:linear-gradient(180deg,var(--bg),transparent 20%,transparent 75%,var(--bg)),linear-gradient(90deg,#040616f0 0%,#060819d6 47%,transparent 80%)}
  .work-lede{max-width:50%}
  .skyline img{object-position:61% center}
 }
-@media(max-width:900px){
+@media(min-width:721px) and (max-width:1050px){
  .project{grid-column:span 3}
- .project:last-child{grid-column:span 6;display:grid;grid-template-columns:calc(50% - .6rem) 1fr;column-gap:1.2rem;grid-template-rows:auto auto 1fr;align-items:start}
- .project:last-child .cover{grid-row:1/4}
- .project:last-child .case-title{margin-top:1rem}
- .project:nth-child(-n+2) .cover{aspect-ratio:1.38;font-size:1.48vw}
+ .project .cover{font-size:1.44vw}
+}
+@media(max-width:900px){
  .work-lede{max-width:55%;font-size:1rem}
  .about .bio p{font-size:1rem}
- .project:nth-child(-n+2) .case-title{font-size:1.26rem}
  .skills{gap:3.25rem}
  #skills .heading:after{margin-top:24px}
  #contact .contacts{width:min(415px,100%)}
@@ -112,9 +106,8 @@ header.solid .brand{box-shadow:0 0 18px #929aff29}
  .work-title{min-height:370px;padding-top:180px;padding-bottom:2rem;text-shadow:0 2px 15px #080514da}
  .work-lede{margin-top:.9rem;font-size:1rem;max-width:390px;color:#edeaf3}
  .work-container .projects{grid-template-columns:1fr;gap:2.8rem}
- .project,.project:nth-child(-n+2),.project:last-child{grid-column:span 1;display:flex;flex-direction:column;align-items:start}
- .project .cover,.project:nth-child(-n+2) .cover{aspect-ratio:1.62;font-size:2.85vw;border-radius:18px}
- .project:nth-child(-n+2) .case-title{font-size:1.55rem}
+ .project{grid-column:span 1;display:flex;flex-direction:column;align-items:start}
+ .project .cover{aspect-ratio:1.62;font-size:2.85vw;border-radius:18px}
  .invoice{width:64%}
  .about .heading,.about .bio{max-width:100%}
  .about{padding-block:clamp(270px,65vw,420px) 50px;gap:1.4rem;min-height:auto}
@@ -139,7 +132,6 @@ header.solid .brand{box-shadow:0 0 18px #929aff29}
  #contact .contacts{padding:.8rem .68rem}
  #contact .socials a{gap:.2em}
  #contact .socials a svg{width:1.02em}
- .project:nth-child(-n+2) .case-title{font-size:1.33rem}
 }
 .cover{transition:transform .38s cubic-bezier(.16,.7,.32,1),border-color .3s}
 .animate .project:hover .cover{transition-duration:.13s}

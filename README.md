@@ -4,21 +4,22 @@
 
 ![Luv2SeeUCry developer portfolio](assets/portfolio-preview.jpg)
 
-I’m Dhruv Mehta, a full-stack developer from Surat, India. I build web apps with Django and React, and I use Python to automate work for online communities.
+I’m Dhruv Mehta, a full-stack developer from Surat, India. I build web apps with Django and React, and I use Python and JavaScript to automate work for online communities.
 
-This portfolio uses HTML, CSS and vanilla JavaScript. It includes an interactive project gallery, an experience and education timeline, a one-page résumé and a customizable interface with four themes, reduced motion, cursor effects and optional rain sounds.
+This portfolio uses HTML, CSS and vanilla JavaScript. It includes an interactive project gallery, an experience and education timeline, a one-page résumé and a customizable interface with four themes, reduced motion, cursor effects and an optional original synth loop, *Orbit After Dark*.
 
 ## Projects
 
 | Project | What it does |
 | --- | --- |
+| [Auto Approval Bot](https://luv2seeucry.github.io/portfolio/#auto-approval-bot) | Processes Telegram join requests with instant approval, delays, visible photo checks and private confirmation. |
 | Screenshot Bot | Extracts video frames, reads metadata and samples a random 30-second clip. |
 | Digest Poster Bot | Generates anime posters using saved font, theme and aspect ratio preferences. |
 | Dynasty Index Bot | Finds titles in English or romaji, manages requests and issues temporary private channel links. |
 | Violet Group Bot | Helps admins moderate chats and gives members tools for media, stickers and discovery. |
 | AuraBooks | Creates PDF invoices and tracks their progress from draft to payment. |
 
-The demos run in the browser, independently of my local Telegram bots. Video files selected in the Screenshot Bot demo stay in the browser. Playback and frame extraction depend on browser codec support.
+The demos run in the browser, independently of Telegram. Video files selected in the Screenshot Bot demo stay in the browser. Playback and frame extraction depend on browser codec support.
 
 ## Run locally
 
@@ -33,7 +34,7 @@ On Windows, you can use `py -m http.server 8000 --bind 127.0.0.1`. Open [the loc
 ## Maintain the portfolio
 
 - Edit page content, navigation, timeline and sharing metadata in `index.html`. Project details live in `app.js`.
-- The interactive catalog, poster editor and video demo use `dynasty.js`, `digest.js` and `frames.js`.
+- The join request simulator, catalog, poster editor and video demo use `approval.js`, `dynasty.js`, `digest.js` and `frames.js`.
 - `preferences.js` and `motion.js` control personalization and animation. The CSS files handle the layout, responsive styles and project views.
 - Replace `Dhruv-Mehta-Resume.pdf` to update both download buttons. Keep the file name unchanged.
 - The `assets` folder contains artwork, smaller versions for mobile, audio, icons and a 1200 × 630 social card. Font licenses are in `assets/fonts`.
