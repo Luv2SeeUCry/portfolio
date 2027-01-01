@@ -2,7 +2,7 @@
 // Runs just after the dialog, before the homepage paints. With JS off the dialog stays closed.
 (()=>{
   const film=document.getElementById('intro-film'), root=document.documentElement;
-  const counter=film.querySelector('output'),skip=document.getElementById('intro-skip');
+  const counter=film.querySelector('output');
   const skyline=film.querySelector('.launch-art img'),sparks=film.querySelector('.sparklines');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let initial={};
@@ -24,7 +24,6 @@
   }
   film.addEventListener('cancel',event=>{event.preventDefault();close()});
   film.addEventListener('close',()=>{if(!film.open)clear()});
-  skip.onclick=close;
   addEventListener('pagehide',close);
   addEventListener('hashchange',()=>{if(film.open)close()});
   reduce.addEventListener('change',()=>{if(reduce.matches)close()});

@@ -119,7 +119,7 @@ function showToast(message){
   }
   function toggle(){
     if(panel.open){panel.close();return}
-    if($('#intro-film')?.open)$('#intro-skip').click();
+    $('#intro-film[open]')?.close();
     showMenu(false);field.value='';panel.showModal();field.focus({preventScroll:true});filter();
   }
   opener.onclick=toggle;

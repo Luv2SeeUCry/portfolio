@@ -3,8 +3,6 @@ header .bar .brand{width:56px;height:52px;color:var(--accent);background:none;bo
 .brand .logotype{width:100%;height:auto;object-fit:contain;border:0;border-radius:0;filter:drop-shadow(0 0 1px #eee2ff99) drop-shadow(0 0 12px #e3144236);transition:transform .32s,filter .32s}
 .brand:hover .logotype{transform:scale(1.07);filter:drop-shadow(0 0 1px #fff) drop-shadow(0 3px 11px #f0144873)}
 .song img{background:transparent;filter:drop-shadow(0 0 1px #ede8ff6b)}
-@media(max-width:1200px){.bar .brand span{display:none}}
-.brand span{font-weight:700;font-size:1.04rem;letter-spacing:-.06em}
 #intro-film[open]{display:block;position:fixed;margin:0;inset:0;width:100vw;height:100%;max-width:none;max-height:none;border:none;border-radius:0;overflow:hidden;color:white;background:#080615;isolation:isolate;animation:none}
 #intro-film::backdrop{background:transparent;backdrop-filter:none}
 #intro-film{--signal:#ff495d;--neon:#77edff}
@@ -40,7 +38,7 @@ header .bar .brand{width:56px;height:52px;color:var(--accent);background:none;bo
 .sparklines:before{left:35%;top:19%;animation-delay:1s}
 .splash-brand{position:absolute;top:24%;left:50%;text-align:center;transform:translate(-50%,-50%);width:100%;text-shadow:0 4px 26px #0b031a}
 .splash-brand img{display:block;margin:0 auto 12px;width:clamp(70px,11.5svh,112px);height:auto;animation:brand-in .9s cubic-bezier(.14,.8,.22,1) both;filter:drop-shadow(0 0 1px #f4ecff88) drop-shadow(0 5px 24px #ef154e52)}
-.splash-brand div,.intro-track,#intro-skip{font:600 .71rem/1.2 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.21em}
+.splash-brand div,.intro-track{font:600 .71rem/1.2 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.21em}
 .splash-brand div{display:flex;gap:17px;align-items:center;justify-content:center;letter-spacing:.4em;color:#fff;animation:stamp-name .9s ease-out both}
 .splash-brand div:before,.splash-brand div:after{content:'';height:1px;width:44px;background:linear-gradient(to right,transparent,var(--signal))}
 .splash-brand div:after{transform:scaleX(-1)}
@@ -52,10 +50,6 @@ header .bar .brand{width:56px;height:52px;color:var(--accent);background:none;bo
 .intro-track .line{position:relative;margin-top:12px;height:3px;background:#eeeaff3d;box-shadow:0 0 18px #05051a}
 .intro-track i{display:block;width:100%;height:100%;background:linear-gradient(100deg,#d01644,var(--signal) 40%,#ffb4ab);transform:scaleX(var(--pct));transform-origin:left;box-shadow:0 0 14px #ff4664}
 .intro-track .line:after{content:'';position:absolute;background:white;left:calc(100% * var(--pct));width:7px;height:7px;transform:translate(-50%) rotate(45deg);box-shadow:0 0 8px 3px var(--signal)}
-#intro-skip{position:absolute;top:max(22px,env(safe-area-inset-top));right:3.5%;min-height:44px;font-size:.7rem;display:flex;align-items:center;gap:8px;text-shadow:0 2px 12px black;letter-spacing:.14em}
-#intro-skip:hover{color:var(--neon)}
-#intro-skip svg{width:19px;height:19px}
-#intro-skip:focus-visible{outline:2px solid white;outline-offset:4px;border-radius:5px}
 #replay:hover{color:var(--accent)}
 .still #replay{display:none}
 [data-intro=loading] .intro>*,[data-intro=loading] header,[data-intro=loading] #deck{animation:none!important;opacity:0}
@@ -73,7 +67,6 @@ header .bar .brand{width:56px;height:52px;color:var(--accent);background:none;bo
  header .bar .brand{width:49px;height:44px}
  .splash-brand strong{font-size:17vw}
  .splash-brand div{font-size:.66rem}
- #intro-skip{font-size:.64rem;top:max(10px,env(safe-area-inset-top));right:5%}
 }
 @media(max-aspect-ratio:4/5){
  .splash-brand{top:calc(30% - 14vw)}

@@ -189,8 +189,6 @@ header.retracted:not(:has(:focus-visible,.open)){
 header.solid{background:linear-gradient(108deg,var(--lift),transparent 30%,transparent 80%,var(--mist)),color-mix(in srgb,var(--bg) 80%,transparent)}
 header.solid:after{content:"";pointer-events:none;position:absolute;inset:auto 10% -1px;height:1px;background:linear-gradient(90deg,transparent,var(--line),var(--accent),var(--line),transparent);opacity:.5}
 .brand{position:relative;flex:none}
-.brand span{position:absolute;left:calc(100% + 12px);white-space:nowrap;color:var(--text);font-size:1.05rem;letter-spacing:-.055em}
-.brand b{color:var(--accent)}
 header.solid .brand{box-shadow:0 0 18px var(--line)}
 #experience{scroll-margin-top:68px}
 #nav a:last-child{grid-column:auto}
@@ -215,7 +213,6 @@ header.solid .brand{box-shadow:0 0 18px var(--line)}
 .case-link{display:inline-block;letter-spacing:-.02em;color:var(--accent);margin-top:.5rem;border-bottom:1px solid var(--line)}
 .case-link:hover{border-color:currentColor}
 @media(max-width:1120px){
- .brand span{display:none}
  .actions .pill{padding-inline:1.15rem}
  .actions{gap:9px}
 }
