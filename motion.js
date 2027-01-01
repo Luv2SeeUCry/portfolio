@@ -12,6 +12,8 @@
     purple:['#efabff','#8fe3ff','#a8beff','#e9b5ff','#c5a2ff','#fcafe9'],
     blue:['#6ce4ff','#8cbaff','#80e4ff','#affbff','#75d6ff','#b0baff'],
     red:['#ff809c','#ffb18b','#ffa9b4','#ffaf83','#ff775f','#ff7794'],
+    solar:['#ffc46a','#ff9461','#ffce97','#ff925f','#fff098','#ffb65f'],
+    ghost:['#6bfde1','#9aefff','#88ffcf','#76ffd7','#a4ffcb','#8eeeff'],
     mono:Array(6).fill('#ededed')
   };
   let palette=colors.purple[0],x=0,y=0,tx=0,ty=0,radius=12,hover=false,active=false;

@@ -3,21 +3,37 @@
   const panel=$('#settings'),trigger=$('#customize'),sound=$('#ambient'),cursor=$('#pointer'),reduce=$('#reduce');
   const player=$('#ambience'),notice=$('#pref-message'),options=$$('input[name="color-theme"]',panel);
   const levelRow=$('#level-row'),level=$('#level'),readout=$('output',levelRow);
-  const key='luv2seeucry.preferences.v1';
   const defaults=()=>({theme:'purple',sound:false,volume:38,cursor:true,reduced:null});
   const prefs=defaults();
-  try{
-    const saved=JSON.parse(localStorage.getItem(key));
-    if(options.some(o=>o.value===saved?.theme))prefs.theme=saved.theme;
-    for(const setting of ['cursor','reduced'])if(typeof saved?.[setting]==='boolean')prefs[setting]=saved[setting];
-    // An earlier choice to hear rain doesn't opt a visitor into music.
-    if(Number.isInteger(saved?.volume)&&saved.volume>=1&&saved.volume<=100){
-      prefs.volume=saved.volume;
-      prefs.sound=saved.sound===true;
+  function restoreTheme(saved){
+    for(const option of options){
+      if(option.disabled&&discoveries.has(option.value)){
+        option.disabled=false;
+        option.parentElement.hidden=false;
+      }
+      if(!option.disabled&&option.value===saved.theme)prefs.theme=saved.theme;
     }
-  }catch{}
+  }
+  const saved=discoveries.read(),arrival=new URL(location.href);
+  if(arrival.searchParams.get('signal')==='ghost'){
+    discoveries.unlock('ghost');
+    saved.theme='ghost';
+    arrival.searchParams.delete('signal');
+    try{history.replaceState(history.state,'',arrival)}catch{}
+  }
+  restoreTheme(saved);
+  for(const setting of ['cursor','reduced'])if(typeof saved[setting]==='boolean')prefs[setting]=saved[setting];
+  // An earlier choice to hear rain doesn't opt a visitor into music.
+  if(Number.isInteger(saved.volume)&&saved.volume>=1&&saved.volume<=100){
+    prefs.volume=saved.volume;
+    prefs.sound=saved.sound===true;
+  }
+  // Returning from the 404 page via Back can restore a cached copy of this page.
+  addEventListener('pageshow',event=>{
+    if(event.persisted){restoreTheme(discoveries.read());render()}
+  });
   function save(){
-    try{localStorage.setItem(key,JSON.stringify(prefs))}
+    try{localStorage.setItem(discoveries.key,JSON.stringify(prefs))}
     catch{notice.textContent='Settings apply to this visit only.'}
   }
   function render(){
@@ -50,6 +66,20 @@
   });
   panel.addEventListener('close',()=>trigger.focus({preventScroll:true}));
   options.forEach(o=>o.onchange=()=>{prefs.theme=o.value;render();save()});
+  let taps=0,started=0;
+  $('header .brand').addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||discoveries.has('solar'))return;
+    const now=performance.now();
+    if(!taps||now-started>4000){taps=0;started=now}
+    taps++;
+    if(taps===3)showToast('Two more taps on the eye…');
+    if(taps===5){
+      discoveries.unlock('solar');
+      restoreTheme({theme:'solar'});
+      render();save();
+      showToast('Solar Flare unlocked');
+    }
+  });
   function adjustMotion(value){prefs.reduced=value;render();save()}
   reduce.onchange=()=>adjustMotion(reduce.checked);
   motion.addEventListener('click',()=>adjustMotion(!paused));

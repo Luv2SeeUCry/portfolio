@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c091b">
+  <meta name="robots" content="noindex">
+  <title>404 · Lost in Night City | Luv2SeeUCry</title>
+  <!-- GitHub Pages serves this file at the missing URL, even several directories deep. -->
+  <base href="/portfolio/">
+  <script>
+    const base=document.querySelector('base');
+    if(location.protocol==='file:')base.href='./';
+    else if(!location.pathname.startsWith('/portfolio/')&&!location.hostname.endsWith('.github.io'))base.href='/';
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/eye.svg">
+  <link rel="preload" href="assets/lost-city.webp" as="image">
+  <link rel="stylesheet" href="lost.css">
+  <script defer src="secrets.js"></script>
+</head>
+<body>
+  <div class="skyline" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="./#home" aria-label="Luv2SeeUCry home"><img src="assets/eye.svg" width="56" height="56" alt=""></a>
+    <button id="signal" type="button" hidden title="Reconnect">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 20v-2m6 2v-7m6 7V8m6 12V3" stroke-width="3"/>
+        <path class="cut" d="M2 3l20 18"/>
+      </svg>
+      <span>Signal lost</span>
+    </button>
+    <div id="discovery" role="status"></div>
+  </header>
+  <main>
+    <p class="label">Page not found</p>
+    <div class="digits" aria-hidden="true"></div>
+    <h1><span class="sr">404 · </span>Lost in Night City<span class="period">.</span></h1>
+    <nav aria-label="Return to the portfolio">
+      <a class="home" href="./#home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v9a2 2 0 0 1-2 2h-5v-7h-4v7H5a2 2 0 0 1-2-2z"/></svg>
+        Back home
+      </a>
+      <a href="./#projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        View projects
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

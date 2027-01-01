@@ -1,0 +1,118 @@
+@font-face{font-family:Inter;src:url(assets/fonts/inter-400Regular.woff) format('woff');font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-700Bold.woff) format('woff');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ground:#0c091b;--pink:#ff548e;--ice:#46eaff;--highlight:#ff94bf;--gutter:max(7vw,(100vw - 1560px)/2)}
+body{
+  margin:0;min-height:100vh;min-height:100svh;position:relative;isolation:isolate;
+  background:var(--ground);color:#fff9ff;font:400 1rem/1.5 Inter,system-ui,sans-serif;
+  display:flex;align-items:center;padding:110px var(--gutter) 76px;
+}
+.skyline{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(90deg,rgba(10,7,26,.96),rgba(16,10,39,.80) 23%,rgba(17,10,39,.48) 38%,transparent 59%),
+    linear-gradient(0deg,#09051799,transparent 26%,transparent 80%,#180a3130),
+    url(assets/lost-city.webp) 30% 75%/cover no-repeat;
+}
+header{position:absolute;top:max(24px,env(safe-area-inset-top));left:var(--gutter);right:var(--gutter);display:flex;align-items:center;justify-content:space-between}
+a,button{-webkit-tap-highlight-color:transparent;color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ice);outline-offset:5px}
+.brand{display:flex;border-radius:10px;filter:drop-shadow(0 0 1px #f7e5ffad) drop-shadow(0 0 12px #ef154e61)}
+svg{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+#signal:not([hidden]),nav a{display:inline-flex;align-items:center;justify-content:center;gap:.72em;backdrop-filter:blur(14px);background:#110d24a6;border:1px solid #eee6ff42;border-radius:32px}
+#signal:not([hidden]){
+  font:700 .75rem/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.12em;
+  padding:0 18px;height:44px;cursor:pointer;background:#160a24cf;
+}
+#signal svg{color:var(--highlight);width:18px;height:18px}
+.cut{paint-order:stroke;stroke:#ff7ca5;filter:drop-shadow(0 1.8px 0 #210d26)}
+#discovery{position:absolute;right:0;top:calc(100% + 8px);z-index:1}
+#discovery:not(:empty){
+  border-radius:14px;padding:12px 18px;font-size:.9rem;
+  background:#071d22f5;color:#cdfff5;box-shadow:0 10px 40px #0e051c42;border:1px solid #7bffdc70;
+}
+.connected{--highlight:#7bffdc;--pink:#38fbac;--ice:#6ae6ff}
+.connected #signal:not([hidden]){color:var(--highlight);cursor:default;border-color:#7bffdc99}
+.connected .cut{display:none}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+.label{
+  font:700 clamp(.73rem,1vw,.9rem)/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;
+  color:var(--highlight);letter-spacing:.2em;display:flex;align-items:center;gap:15px;margin:0 0 clamp(20px,2vw,34px);
+}
+.label::before{
+  content:"";width:25px;height:1em;transform:skew(-24deg);margin-left:3px;
+  background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 10px);
+}
+.digits{
+  position:relative;width:min(33vw,540px);aspect-ratio:370/134;background:url(assets/error-code.svg) center/100% 100% no-repeat;
+  filter:drop-shadow(-2px 0 var(--ice)) drop-shadow(3px 1px var(--pink)) drop-shadow(0 8px 36px #a761f133);
+}
+.digits::before,.digits::after{
+  content:"";position:absolute;inset:0;background:inherit;
+  clip-path:polygon(0 24%,100% 24%,100% 28%,0 28%);transform:translateX(2%);
+}
+.digits::after{clip-path:polygon(0 68%,100% 68%,100% 70%,0 70%);transform:translateX(-2.6%)}
+h1{font-size:clamp(2rem,3.45vw,3.7rem);letter-spacing:-.067em;line-height:1.15;margin:clamp(24px,2.2vw,42px) 0 clamp(28px,3.1vw,54px)}
+.period{color:var(--highlight)}
+nav{display:flex;flex-wrap:wrap;gap:14px}
+nav a{padding:0 1.5em;min-height:54px;font-weight:700;letter-spacing:-.027em;font-size:clamp(.9rem,1.14vw,1rem)}
+nav .home{color:var(--ground);background:#f7f3ff;border-color:transparent}
+.connected .home{background:var(--highlight)}
+@media(hover:hover){
+  #signal:not([aria-disabled]):hover,nav a:hover{background:#241b40e6;border-color:var(--highlight)}
+  nav .home:hover{background:white;box-shadow:0 0 32px #f6d7ff40}
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.still) :is(a,button){transition:transform .22s,background-color .25s,border-color .25s}
+  html:not(.still) :is(a,button:not([aria-disabled])):hover{transform:translateY(-2px)}
+  html:not(.still) body:not(.connected) .digits::before{animation:breakup 5.8s steps(1,end) infinite}
+  html:not(.still) body:not(.connected) .digits::after{animation:breakup 5.8s .08s steps(1,end) infinite reverse}
+  html:not(.still) #discovery:not(:empty){animation:found .32s ease-out}
+}
+@keyframes breakup{
+  0%,6%,100%{clip-path:inset(23% 0 74%);transform:translateX(2%)}
+  1%{clip-path:inset(57% 0 34%);transform:translateX(-3%)}
+  2.5%{clip-path:inset(5% 0 92%);transform:translateX(3.5%)}
+  4%{clip-path:inset(81% 0 14%);transform:translateX(-1.8%)}
+  9%,99%{clip-path:inset(68% 0 30%);transform:translateX(-2.6%)}
+}
+@keyframes found{from{opacity:0;transform:translateY(-8px)}}
+@media(max-width:1080px) and (min-aspect-ratio:1/1){
+  :root{--gutter:5vw}
+  .skyline{background-size:auto,auto,max(125vw,178svh) auto;background-position:center,center,18% 75%}
+  nav{gap:10px}
+  nav a{padding:0 1.1em;min-height:48px}
+}
+@media(max-aspect-ratio:1/1),(max-width:745px) and (min-height:500px){
+  :root{--gutter:6vw}
+  body{padding:46svh var(--gutter) max(36px,env(safe-area-inset-bottom));align-items:center;justify-content:center}
+  header{top:max(15px,env(safe-area-inset-top))}
+  .brand img{width:48px;height:48px}
+  #signal:not([hidden]){font-size:.7rem;padding:0 15px}
+  .skyline{
+    height:54svh;
+    background:linear-gradient(0deg,var(--ground) 0%,#0c091be6 9%,transparent 22%,transparent 80%,#120b2c55),
+      url(assets/lost-city.webp) 50% 74%/cover no-repeat;
+  }
+  main{text-align:center}
+  .label,nav{justify-content:center}
+  .digits{margin:auto;width:min(65vw,38svh,400px)}
+  h1{font-size:clamp(1.9rem,8.4vw,3.2rem);margin:22px 0 28px}
+  nav{gap:10px}
+  nav a{min-height:50px;padding:0 1.16em;font-size:clamp(.79rem,3.6vw,1rem)}
+}
+@media(max-width:365px){
+  nav a{padding:0 .89em;gap:.47em}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+  header{top:10px}
+  .brand img{width:44px;height:44px}
+  body{padding-top:72px;padding-bottom:24px}
+  .digits{width:29vw;max-width:70svh}
+  .label{margin-bottom:12px}
+  h1{font-size:clamp(1.6rem,3.85vw,2.2rem);margin:18px 0}
+  nav a{font-size:.8rem;padding:0 12px;min-height:44px}
+}
+@media(max-height:499px) and (min-aspect-ratio:1/1) and (max-width:745px){
+  .skyline{background-size:auto,auto,max(142vw,178svh) auto;background-position:center,center,10% 75%}
+}

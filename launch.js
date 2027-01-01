@@ -7,7 +7,7 @@
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let initial={};
   try{initial=JSON.parse(localStorage.getItem('luv2seeucry.preferences.v1'))||{}}catch{}
-  if(['purple','blue','red','mono'].includes(initial.theme))root.dataset.theme=initial.theme;
+  if(['purple','blue','red','mono','solar','ghost'].includes(initial.theme))root.dataset.theme=initial.theme;
   let timer,frame,generation=0,replaying=false;
   function clear(){
     clearTimeout(timer);cancelAnimationFrame(frame);generation++;

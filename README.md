@@ -6,7 +6,7 @@
 
 I’m Dhruv Mehta, a full-stack developer from Surat, India. I build web apps with Django and React, and I use Python and JavaScript to automate work for online communities.
 
-This portfolio uses HTML, CSS and vanilla JavaScript. It includes an interactive project gallery, an experience and education timeline, a one-page résumé and a customizable interface with four themes, reduced motion, cursor effects and an optional original synth loop, *Orbit After Dark*.
+This portfolio uses HTML, CSS and vanilla JavaScript. It includes an interactive project gallery, an experience and education timeline, a one-page résumé and a customizable interface with four starting themes, two hidden themes, reduced motion, cursor effects and an optional original synth loop, *Orbit After Dark*.
 
 Press **Ctrl+K** or **⌘ K** or tap the search icon to find a project, select a skill, change themes or download the résumé. The floating player shares playback and volume controls with Settings. Music is off by default.
 
@@ -42,6 +42,8 @@ On Windows, you can use `py -m http.server 8000 --bind 127.0.0.1`. Open [the loc
 - `architecture.js` describes the project flows. `commands.js` builds the searchable palette from the page and project data.
 - `launch.js` and `launch.css` show the opening skyline on the homepage. Skip it with Escape or replay it from the footer or command palette. Reduced motion and direct links into the portfolio bypass the intro.
 - `preferences.js` and `motion.js` control personalization and animation. The CSS files handle the layout, responsive styles and project views.
+- Open [Lost in Night City](404.html) to preview the custom error page. If you move this site to a different GitHub Pages project, update the base path in `404.html` to match.
+- `secrets.js` saves theme discoveries in the visitor’s browser. Resetting preferences keeps discovered themes available.
 - Replace `Dhruv-Mehta-Resume.pdf` to update both download buttons. Keep the file name unchanged.
 - The header, player and intro share `assets/eye.svg`. The loading screen fits the entire 16:9 `intro-skyline.webp` within every viewport, including portrait phones.
 - The `assets` folder contains artwork, smaller versions for mobile, audio, icons and a 1200 × 630 social card. Font licenses are in `assets/fonts`.

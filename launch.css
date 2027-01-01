@@ -1,6 +1,8 @@
 @font-face{font-family:Launch;src:url(assets/fonts/bebas-neue-latin-400-normal.woff2) format('woff2');font-display:block}
 header .bar .brand{width:56px;height:52px;color:var(--accent);background:none;box-shadow:none;display:flex;align-items:center;padding:0;border-radius:8px}
 .brand .logotype{width:100%;height:auto;object-fit:contain;border:0;border-radius:0;filter:drop-shadow(0 0 1px #eee2ff99) drop-shadow(0 0 12px #e3144236);transition:transform .32s,filter .32s}
+header .brand{touch-action:manipulation;user-select:none}
+header .brand:active .logotype{transform:scale(.92);filter:drop-shadow(0 0 10px #ffaf50)}
 .brand:hover .logotype{transform:scale(1.07);filter:drop-shadow(0 0 1px #fff) drop-shadow(0 3px 11px #f0144873)}
 .song img{background:transparent;filter:drop-shadow(0 0 1px #ede8ff6b)}
 #intro-film[open]{display:block;position:fixed;margin:0;inset:0;width:100vw;height:100%;max-width:none;max-height:none;border:none;border-radius:0;overflow:hidden;color:white;background:#080615;isolation:isolate;animation:none}

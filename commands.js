@@ -69,7 +69,7 @@ function showToast(message){
         },$('h3',topic).textContent);
       }
     }
-    for(const option of $$('.palettes input')){
+    for(const option of $$('.palettes input:enabled')){
       const title=option.parentElement.textContent.trim();
       add(title,'Theme','palette',()=>{option.click();showToast(title+' selected')},'color appearance');
     }
@@ -81,6 +81,9 @@ function showToast(message){
     if(!paused)add('Replay intro','Motion','grid',()=>{
       navigate('#home');window.scrollTo({top:0,behavior:'instant'});window.replayIntro();
     },'opening loading screen');
+    if(normalize(field.value)==='404'){
+      add('Lost in Night City','404','grid',()=>location.assign('404.html'));
+    }
     return row;
   }
   function highlight(i,scroll=true){

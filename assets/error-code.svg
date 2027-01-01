@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 134">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e1d5ff"/>
+    </linearGradient>
+    <path id="four" d="M56 0H94L40 78H67V51L99 33V78H110V105H99V134H67V105H0V79Z"/>
+  </defs>
+  <g transform="translate(18 0) skewX(-7.5)" fill="url(#ice)">
+    <use href="#four"/>
+    <path fill-rule="evenodd" d="M140 0H212L231 19V114L211 134H139L120 115V20ZM158 28L153 33V101L158 106H193L198 101V33L193 28Z"/>
+    <use href="#four" x="241"/>
+  </g>
+</svg>
