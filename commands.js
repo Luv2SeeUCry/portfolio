@@ -78,7 +78,7 @@ function showToast(message){
       add(p.title+' architecture','Diagram','branch',()=>project(id,true),'flow steps');
       if(p.handle)add('@'+p.handle,'Telegram','telegram',()=>window.open('https://t.me/'+p.handle,'_blank','noopener,noreferrer'),p.title);
     }
-    if(!paused)add('Preview intro','Motion','grid',()=>{
+    if(!paused)add('Replay intro','Motion','grid',()=>{
       navigate('#home');window.scrollTo({top:0,behavior:'instant'});window.replayIntro();
     },'opening loading screen');
     return row;
@@ -119,7 +119,7 @@ function showToast(message){
   }
   function toggle(){
     if(panel.open){panel.close();return}
-    if($('#intro-film')?.open)$('#intro-film').close();
+    if($('#intro-film')?.open)$('#intro-skip').click();
     showMenu(false);field.value='';panel.showModal();field.focus({preventScroll:true});filter();
   }
   opener.onclick=toggle;

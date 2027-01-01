@@ -1,9 +1,0 @@
-<svg viewBox="0 0 100 100" width="100" height="100" xmlns="http://www.w3.org/2000/svg">
- <defs>
-  <linearGradient id="metal" x2=".28" y2="1"><stop stop-color="#fff"/><stop offset=".47" stop-color="#faf5ff"/><stop offset="1" stop-color="#9880ff"/></linearGradient>
-  <linearGradient id="light" x1=".8" y1=".04" x2=".25" y2=".96"><stop stop-color="#fff"/><stop offset=".37" stop-color="#ffc2fa"/><stop offset="1" stop-color="#d280ff"/></linearGradient>
- </defs>
- <rect width="100" height="100" rx="24" fill="#10091e"/>
- <path d="M33 24H51L31 63H93L80 76H8Z" fill="url(#metal)"/>
- <path d="M58 24H93L85 40L65 51H89L82 61H38L44 51L75 34H52Z" fill="url(#light)"/>
-</svg>

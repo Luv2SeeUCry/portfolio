@@ -40,9 +40,10 @@ On Windows, you can use `py -m http.server 8000 --bind 127.0.0.1`. Open [the loc
 - Edit page content, navigation, timeline and sharing metadata in `index.html`. Project details live in `app.js`.
 - The join request simulator, catalog, poster editor and video demo use `approval.js`, `dynasty.js`, `digest.js` and `frames.js`.
 - `architecture.js` describes the project flows. `commands.js` builds the searchable palette from the page and project data.
-- `launch.js` and `launch.css` run the optional intro preview, available through the footer and command palette when motion is enabled.
+- `launch.js` and `launch.css` show the opening skyline on the homepage. Skip it with Escape or replay it from the footer or command palette. Reduced motion and direct links into the portfolio bypass the intro.
 - `preferences.js` and `motion.js` control personalization and animation. The CSS files handle the layout, responsive styles and project views.
 - Replace `Dhruv-Mehta-Resume.pdf` to update both download buttons. Keep the file name unchanged.
+- The header, player and intro share `assets/eye.svg`. The loading screen fits the entire 16:9 `intro-skyline.webp` within every viewport, including portrait phones.
 - The `assets` folder contains artwork, smaller versions for mobile, audio, icons and a 1200 × 630 social card. Font licenses are in `assets/fonts`.
 
 ## Hosting
