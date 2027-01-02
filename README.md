@@ -18,7 +18,7 @@ Press the backtick key or select **Terminal** to explore the portfolio. Try `hel
 
 | Project | What it does |
 | --- | --- |
-| [Auto Approval Bot](https://luv2seeucry.github.io/portfolio/#auto-approval-bot) | Processes Telegram join requests with instant approval, delays, visible photo checks and private confirmation. |
+| Auto Approval Bot | Processes Telegram join requests with instant approval, delays, visible photo checks and private confirmation. |
 | Screenshot Bot | Extracts video frames, reads metadata and samples a random 30-second clip. |
 | Digest Poster Bot | Generates anime posters using saved font, theme and aspect ratio preferences. |
 | Dynasty Index Bot | Uses JavaScript and SQLite on Telegram Serverless to find titles, process requests and issue temporary invites. |
